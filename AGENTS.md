@@ -1,0 +1,58 @@
+# Políticas de desarrollo — ReinierTutoriales.github.io
+
+Reglas obligatorias para cualquier agente (humano o de IA) que trabaje en este repositorio. Leerlas antes de tocar nada. Complementan (no sustituyen) a `README.md`, `docs/AUDIT.md`, `docs/SEO.md` y `docs/PERFORMANCE.md`.
+
+## 1. Ramas
+
+- No crear, pushear ni referenciar ramas cuyo nombre contenga nombres de IA, modelos, herramientas o identidades que no sean del dueño.
+- Prohibido: `claude-*`, `gpt-*`, `grok-*`, `ai-*`, `agent-*`, `copilot-*`, `cursor-*` y similares.
+- Solo nombres descriptivos y neutrales que describan el cambio. El prefijo vigente en este repositorio es `fix/`, `add/`, `site/` o similar descriptivo (ej. `fix-shared-memory`, `add-dacp-control`).
+
+## 2. Autoría y firmas
+
+- Todos los commits deben aparecer únicamente bajo la identidad del dueño del repositorio (`ReinierTutoriales`).
+- Prohibido poner nombres de IA, herramientas o terceros en mensajes de commit, trailers (`Signed-off-by`, `Co-authored-by`) o metadatos.
+- Los mensajes de commit describen el cambio de forma factual. No atribuyen el trabajo a un agente.
+
+## 3. Verificar antes de escribir
+
+- Leer el código, tests, contratos y documentación relevantes **antes** de proponer o escribir cualquier cambio.
+- No escribir código, comentarios ni documentación por el hecho de escribir.
+- Cada línea añadida debe ser el cambio mínimo que resuelve una necesidad demostrada y debe ser rastreable al código existente o a una asunción mínima explícitamente marcada.
+- Si algo no está claro, decirlo abiertamente en lugar de inventar comportamiento.
+
+## 4. Documentación
+
+- Actualizar o crear documentación solo cuando refleje el comportamiento actual verificado.
+- No inventar APIs, políticas, garantías ni planes futuros.
+- Preferir editar docs existentes antes que crear archivos nuevos.
+- Mantener la documentación corta, precisa y coherente con el código y los tests.
+
+## 5. Código óptimo
+
+- Preferir la solución más simple y correcta que respete el estilo y los patrones existentes.
+- Evitar refactors especulativos, helpers no usados, abstracciones extra o cambios sin beneficio medido.
+- Un cambio no está completo hasta que se haya verificado contra tests y contratos existentes.
+
+## 6. Prioridades de producto de este repositorio
+
+- HTML prerenderizado completo mediante `adapter-static`; el contenido principal debe verse sin JavaScript.
+- Presupuestos: 112 KiB de JS precargado por ruta y 200 KiB de bundle global de JS/CSS. `npm run size` lo informa.
+- Solo los metadatos de la ruta actual llegan al cliente; fichas, JSON-LD y contenido editorial permanecen en módulos `.server.ts`.
+- CSP con hashes, sin `unsafe-inline` ni `unsafe-eval`.
+- Sin fuentes externas, analítica ni llamadas a GitHub desde el navegador.
+- No inventar APIs ni comportamientos que no existan en el código o en la documentación oficial.
+- No reclamar mejoras de rendimiento o SEO sin medirlas; registrar qué se validó (tests, build, CI) y qué queda pendiente.
+- Distinguir proyectos propios / derivados / experimentales; no atribuir autorías ajenas al dueño ni publicar versiones o instaladores no verificados.
+- `npm audit` debe reportar 0 vulnerabilidades; conservar versiones exactas.
+
+## Verificación mínima antes de integrar
+
+```sh
+npm ci
+npm run check
+npm run build
+npm test
+```
+
+`check` ejecuta svelte-check y TypeScript; `build` genera `build/` y la 404 estática; `test` ejecuta las 24 pruebas. No versionar `build/`, `.svelte-kit/` ni `node_modules/`.
