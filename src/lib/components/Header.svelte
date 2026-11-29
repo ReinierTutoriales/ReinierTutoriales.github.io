@@ -33,7 +33,7 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/" aria-label="ReinierTutoriales, inicio">
-      <img src="/imagenes/logo-192.webp" alt="" width="28" height="28">
+      <img src="/imagenes/logo-192.webp" alt="" width="28" height="28" loading="lazy" decoding="async" fetchpriority="low">
       <span>Reinier<span class="brand-light">Tutoriales</span></span>
     </a>
     <nav class="desktop-nav" aria-label="Navegación principal" data-sveltekit-preload-data="hover">
