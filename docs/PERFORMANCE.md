@@ -59,7 +59,7 @@ Consultados el registro npm y los metadatos de compatibilidad el 16/10/2026 y de
 
 ## Validación y límites
 
-24 pruebas: 14 de salida estática/presupuestos y 10 de componentes/datos. Se conservan temas, filtros, canónicas y migas; se comprueba también el cambio del head entre rutas y su limpieza en 404. La compilación de producción exige que ningún módulo .server se importe como código de cliente.
+30 pruebas: 19 de salida estática/service worker y 11 de componentes/datos. Se conservan temas, filtros, canónicas y migas; se comprueba también el cambio del head entre rutas y su limpieza en 404. La compilación de producción exige que ningún módulo .server se importe como código de cliente.
 
 La API pública de PageSpeed respondió 429 por cuota diaria agotada en los intentos de móvil y escritorio. No hay un informe Lighthouse ni una inspección visual en navegador. La comprobación HTTP posterior al despliegue contrasta las rutas, metadatos, archivos y datos estáticos de navegación.
 
