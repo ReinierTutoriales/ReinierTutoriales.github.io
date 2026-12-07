@@ -90,7 +90,7 @@ Las fichas separan requisitos, primeros pasos, alcance y distribución. `src/lib
 
 Para actualizar una ficha: revisar el README y los paquetes de Releases, guardar la referencia del commit consultado, comprobar si la publicación es preliminar y actualizar la fecha solo cuando se revise el contenido. No inferir una descarga disponible a partir de una etiqueta o de un artefacto de CI. Los enlaces de distribución apuntan a la publicación verificada, sin afirmar que sea la última para siempre.
 
-Validación de esta ampliación: `npm run check`, `npm run build` y 24 pruebas (14 de salida estática y 10 de componentes/datos). Se comprueban las 17 páginas, los destinos y anclas internos, la navegación activa durante cambios de ruta, temas, filtros, SEO, fuentes editoriales y el presupuesto total de JS/CSS de 200 KiB. No se ha medido Lighthouse ni Core Web Vitals y no se ha realizado inspección visual en navegador.
+Validación de esta ampliación: `npm run check`, `npm run build` y 30 pruebas (19 de salida estática/service worker y 11 de componentes/datos). Se comprueban las 17 páginas, los destinos y anclas internos, la navegación activa durante cambios de ruta, temas, filtros, SEO, fuentes editoriales y el presupuesto total de JS/CSS de 200 KiB. No se ha medido Lighthouse ni Core Web Vitals y no se ha realizado inspección visual en navegador.
 
 
 ## SEO y tamaño por página

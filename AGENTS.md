@@ -55,4 +55,4 @@ npm run build
 npm test
 ```
 
-`check` ejecuta svelte-check y TypeScript; `build` genera `build/` y la 404 estática; `test` ejecuta las 24 pruebas. No versionar `build/`, `.svelte-kit/` ni `node_modules/`.
+`check` ejecuta svelte-check y TypeScript; `build` genera `build/` y la 404 estática; `test` ejecuta las 30 pruebas (19 de salida estática/service worker y 11 de componentes/datos). No versionar `build/`, `.svelte-kit/` ni `node_modules/`.
