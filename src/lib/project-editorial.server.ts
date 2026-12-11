@@ -3,14 +3,14 @@ export type Editorial = { task: string; status: string; requirements: string[]; 
 export const projectEditorial: Record<ProjectRepo, Editorial> = {
   "VelocityCopy": {
     "task": "Copiar o mover archivos y gestionar la cola.",
-    "status": "Consulta publicaciones; paquetes recientes en borrador",
+    "status": "Con instaladores publicados",
     "requirements": [
       "Windows 11.",
       "x64 o ARM64 según el equipo."
     ],
     "start": [
-      "Consulta las publicaciones públicas del proyecto.",
-      "Si hay un instalador disponible, comprueba su procedencia; el README indica que se distribuye sin firma digital."
+      "Descarga el instalador x64 o ARM64 de las publicaciones oficiales.",
+      "Comprueba SHA-256 y la procedencia del instalador; el README indica que se distribuye sin firma digital."
     ],
     "reviewedAt": "2026-12-10",
     "sources": [
@@ -19,7 +19,11 @@ export const projectEditorial: Record<ProjectRepo, Editorial> = {
         "url": "https://github.com/ReinierTutoriales/VelocityCopy/blob/bd729dfb8e5639aef033d09c68f3d629940dbd2d/README.md"
       }
     ],
-    "release": null
+    "release": {
+      "url": "https://github.com/ReinierTutoriales/VelocityCopy/releases/tag/v1.5.3",
+      "tag": "v1.5.3",
+      "prerelease": false
+    }
   },
   "disk-duplicator": {
     "task": "Repartir los mismos archivos a varios destinos.",

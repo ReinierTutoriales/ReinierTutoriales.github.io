@@ -480,9 +480,9 @@
     font-size:1rem;
     font-weight:500;
     color:var(--accent);
-    &::after { content:""; position:absolute; inset:0 }
+
     &:hover .arrow-icon { translate:3px 0 }
-    &:focus-visible { outline:none }
+
   }
 
   /* Listas tipo tabla agrupada (UITableView inset). */
@@ -864,3 +864,21 @@
   .project-body { padding:36px; }
   .project-summary,.library-lead { font-size:1.25rem; }
 }
+
+/* Product-first portfolio: local brand marks and independent links. */
+.portfolio-intro { padding-block:36px 30px; }
+.portfolio-intro h1 { font-size:clamp(2rem,4.5vw,3.75rem); letter-spacing:-.045em; margin-block:8px 12px; max-width:850px; }
+.portfolio-intro p:not(.eyebrow) { max-width:680px; font-size:1.0625rem; color:var(--muted); }
+.portfolio-intro .hero-actions { justify-content:flex-start; margin-top:20px; }
+.portfolio-products { padding-block:36px 48px; }
+.portfolio-products .section-heading { align-items:center; gap:16px; }
+.product-brand { display:flex; align-items:center; gap:16px; margin-bottom:16px; min-width:0; }
+.product-brand img { width:64px; height:64px; object-fit:contain; border-radius:12px; flex:none; }
+.product-brand h3 { margin:0; }
+.product-actions { margin-top:auto; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding-top:16px; border-top:1px solid var(--hairline); }
+.product-actions .button { min-height:44px; padding-inline:16px; font-size:.875rem; }
+.product-actions .text-link { margin:0; min-height:44px; font-size:.875rem; }
+.project-hero .product-brand { margin-top:24px; }
+.project-hero .product-brand img { width:80px; height:80px; }
+.project-hero .product-brand h1 { margin:0; }
+@media(max-width:720px) { .portfolio-intro { padding-block:24px; } .portfolio-products { padding-block:24px 36px; } .product-brand img { width:56px; height:56px; } .project-hero .product-brand img { width:56px; height:56px; } }

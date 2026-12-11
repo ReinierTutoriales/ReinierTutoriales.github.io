@@ -14,7 +14,13 @@ test('el HTML prerenderizado contiene el catálogo sin ejecutar JavaScript', asy
     assert.ok(html.includes(`href="${path}"`), p.repo);
     assert.ok(html.includes(p.name), p.name);
   }
-  for (const p of catalog.projects.filter(p => p.primary)) assert.ok(html.includes(p.name), p.name);
+  for (const p of catalog.projects.filter(p => p.primary)) {
+    assert.ok(html.includes(p.name), p.name);
+    assert.ok(html.includes('src="'+p.logo+'"'),p.repo);
+    assert.ok(html.includes('href="https://github.com/ReinierTutoriales/'+p.repo+'/releases/latest"'),p.repo);
+    assert.ok(html.includes('href="https://github.com/ReinierTutoriales/'+p.repo+'"'),p.repo);
+    await access('build'+p.logo);
+  }
   assert.ok(html.includes('https://x.com/reilaz0'));
   assert.ok(html.includes('data-icon="x"'));
   assert.ok(html.includes('data-icon="github"'));
