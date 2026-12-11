@@ -10,7 +10,6 @@
       "kind": "Proyecto propio",
       "summary": "Cliente independiente de YouTube para el televisor, con controles de reproducción y filtrado de contenido.",
       "detail": "Velocidad, cola de reproducción, subtítulos y funciones opcionales FluxSkip y ClearView.",
-      "featured": false,
       "primary": true
     },
     {
@@ -22,7 +21,6 @@
       "kind": "Proyecto propio",
       "summary": "Copia y mueve archivos con control de la cola, progreso detallado y recuperación del trabajo pendiente.",
       "detail": "Pausa, reanudación y gestión de conflictos en una interfaz integrada con Windows.",
-      "featured": true,
       "primary": true
     },
     {

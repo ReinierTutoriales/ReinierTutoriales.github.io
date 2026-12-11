@@ -8,7 +8,7 @@ import { compile } from 'svelte/compiler';
 const catalog = JSON.parse(await readFile('src/lib/data/projects.json', 'utf8'));
 const html = await readFile('build/index.html', 'utf8');
 
-test('el HTML prerenderizado contiene el catálogo sin ejecutar JavaScript', () => {
+test('el HTML prerenderizado contiene el catálogo sin ejecutar JavaScript', async () => {
   for (const p of catalog.resources) {
     const path = p.repo.startsWith('Mapear-puertos-USB-') ? '/guias/mapear-usb-desde-windows/' : `https://github.com/ReinierTutoriales/${p.repo}`;
     assert.ok(html.includes(`href="${path}"`), p.repo);
@@ -20,6 +20,7 @@ test('el HTML prerenderizado contiene el catálogo sin ejecutar JavaScript', () 
   assert.ok(html.includes('data-icon="github"'));
   assert.ok(html.includes('data-icon="windows"'));
   assert.ok(html.includes('data-icon="tv"'));
+  for (const icon of ['x','github','windows','tv','right','external','down','up']) await access(`build/icons/${icon}.svg`);
   assert.doesNotMatch(html, /href="https:\/\/(?:www\.)?(?:youtube\.com|twitter\.com|t\.me|discord\.gg)\//i);
   assert.ok(html.includes('href="/aplicaciones/vireoflux-tv/"'));
   assert.ok(html.includes('href="/aplicaciones/velocitycopy/"'));
@@ -133,7 +134,7 @@ test('las paletas mantienen contraste de texto de al menos 4.5:1', async () => {
     return rgb[0]*0.2126 + rgb[1]*0.7152 + rgb[2]*0.0722;
   }
   for (const [name,palette] of [['claro',light],['oscuro',dark]]) {
-    for (const [fg,bg] of [['ink','paper'],['muted','paper'],['muted','soft'],['green','paper'],['button-ink','button'],['selected-ink','selected'],['feature-ink','feature'],['feature-muted','feature'],['feature-muted','feature-visual']]) {
+    for (const [fg,bg] of [['ink','paper'],['muted','paper'],['muted','soft'],['green','paper'],['button-ink','button'],['selected-ink','selected']]) {
       const values=[luminance(palette[fg]),luminance(palette[bg])].sort((a,b)=>b-a);
       const ratio=(values[0]+0.05)/(values[1]+0.05);
       assert.ok(ratio>=4.5,`${name}: ${fg}/${bg} = ${ratio.toFixed(2)}`);
