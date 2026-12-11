@@ -22,8 +22,8 @@ test('solo las guías tienen Article, fechas editoriales y autor coherente', () 
     if (article) {
       expect(article.datePublished).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(article.dateModified).toBe(page.modifiedAt);
-      expect(article.author).toEqual({'@id':'https://reiniertutoriales.github.io/#author'});
-      expect(article.mainEntityOfPage).toEqual({'@id':`https://reiniertutoriales.github.io${page.path}#webpage`});
+      expect(article.author).toEqual({'@id':'https://reiniertutoriales.com/#author'});
+      expect(article.mainEntityOfPage).toEqual({'@id':`https://reiniertutoriales.com${page.path}#webpage`});
     }
   }
   expect(createSeo('/not-found/')).toBeNull();

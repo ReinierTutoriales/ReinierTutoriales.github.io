@@ -4,7 +4,7 @@ import test from 'node:test';
 import { runInNewContext } from 'node:vm';
 
 const source = await readFile(new URL('../static/sw.js', import.meta.url), 'utf8');
-const origin = 'https://reiniertutoriales.github.io';
+const origin = 'https://reiniertutoriales.com';
 
 function setupWorker(fetch) {
   const listeners = new Map();

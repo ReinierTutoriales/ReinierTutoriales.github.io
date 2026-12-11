@@ -35,7 +35,7 @@ test('enlaces internos y activos prerenderizados existen', async () => {
     const path = match[1];
     if (path.startsWith('#')) assert.ok(ids.includes(path.slice(1)), path);
     else if (!path.startsWith('https:')) {
-      const local = new URL(path, 'https://reiniertutoriales.github.io/');
+      const local = new URL(path, 'https://reiniertutoriales.com/');
       if (local.hash && local.pathname === '/') assert.ok(ids.includes(local.hash.slice(1)), path);
       if (local.pathname !== '/') await access(resolve('build', local.pathname.replace(/^\//,'')));
     }
@@ -82,7 +82,7 @@ test('todas las secciones y sistemas tienen HTML propio y aparecen en el sitemap
   for (const path of paths) {
     const page = await readFile(`build/${path}/index.html`,'utf8');
     assert.equal((page.match(/<h1\b/g) || []).length,1,path);
-    assert.ok(sitemap.includes(`https://reiniertutoriales.github.io/${path}/`),path);
+    assert.ok(sitemap.includes(`https://reiniertutoriales.com/${path}/`),path);
     assert.doesNotMatch(page,/\/threads\/|\/forums\//);
     assert.ok(page.includes('src="/theme.js"'));
   }
@@ -138,6 +138,9 @@ test('SEO completo y único en las 17 páginas indexables', async () => {
   const sitemap = await readFile('build/sitemap.xml','utf8');
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
   assert.equal(urls.length,17);
+  assert.ok(urls.every(url => new URL(url).origin === 'https://reiniertutoriales.com'));
+  assert.ok((await readFile('build/robots.txt','utf8')).includes('Sitemap: https://reiniertutoriales.com/sitemap.xml'));
+  assert.doesNotMatch(sitemap, /reiniertutoriales\.github\.io/i);
   const titles = new Set(); const descriptions = new Set();
   for (const url of urls) {
     const path = new URL(url).pathname;
@@ -149,7 +152,9 @@ test('SEO completo y único en las 17 páginas indexables', async () => {
     assert.equal((head.match(/rel="canonical"/g)||[]).length,1,url);
     assert.ok(head.includes(`rel="canonical" href="${url}"`),url);
     assert.ok(head.includes(`property="og:url" content="${url}"`),url);
-    assert.ok(head.includes('name="twitter:image"'),url);
+    assert.ok(head.includes('name="twitter:image" content="https://reiniertutoriales.com/imagenes/og-logo.png"'),url);
+    assert.ok(head.includes('property="og:image" content="https://reiniertutoriales.com/imagenes/og-logo.png"'),url);
+    assert.doesNotMatch(head, /reiniertutoriales\.github\.io/i);
     assert.ok(description.length>70,url);
     assert.ok(!titles.has(title),`Título duplicado: ${url}`);titles.add(title);
     assert.ok(!descriptions.has(description),`Descripción duplicada: ${url}`);descriptions.add(description);

@@ -13,7 +13,7 @@ test('actualiza el head al cambiar de página y no deja metadatos anteriores en 
   await waitFor(() => expect(document.title).toContain('Mapeo USB'));
   expect(document.head.querySelectorAll('link[rel="canonical"]')).toHaveLength(1);
   expect(document.head.querySelector('meta[property="og:type"]')?.getAttribute('content')).toBe('article');
-  expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://reiniertutoriales.github.io/guias/mapear-usb-desde-windows/');
+  expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://reiniertutoriales.com/guias/mapear-usb-desde-windows/');
   const graph=JSON.parse(document.head.querySelector('script[type="application/ld+json"]')!.textContent!)['@graph'];
   expect(graph.some((node:Record<string,unknown>) => node['@type']==='Article')).toBe(true);
   await rerender({ metadata:null });

@@ -85,7 +85,7 @@ La apariencia incorpora selección persistente de Sistema, Claro y Oscuro. El ar
 - [SvelteKit: configuración Vite y CSP](https://svelte.dev/docs/kit/@sveltejs-kit-vite)
 - [SvelteKit: configuración TypeScript](https://svelte.dev/docs/kit/$app-tsconfig)
 
-- [ReinierTutoriales: referencia editorial](https://reiniertutoriales.com/)
+- ReinierTutoriales: referencia editorial histórica (16/10/2026); el dominio aloja ahora este portal.
 - [ProperTree: proyecto original](https://github.com/corpnewt/ProperTree)
 - [OCAuxiliaryTools: proyecto original](https://github.com/ic005k/OCAuxiliaryTools)
 - [WinDiskWriter: proyecto original](https://github.com/TechUnRestricted/WinDiskWriter)
