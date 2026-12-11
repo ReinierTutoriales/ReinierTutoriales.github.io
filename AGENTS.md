@@ -6,11 +6,11 @@ Reglas obligatorias para cualquier agente (humano o de IA) que trabaje en este r
 
 - No crear, pushear ni referenciar ramas cuyo nombre contenga nombres de IA, modelos, herramientas o identidades que no sean del dueño.
 - Prohibido: `claude-*`, `gpt-*`, `grok-*`, `ai-*`, `agent-*`, `copilot-*`, `cursor-*` y similares.
-- Única rama permanente de desarrollo: `ReinierTutoriales/development`. `main` queda reservada para publicación validada. No crear ramas adicionales para cambios ordinarios; reutilizar la rama de desarrollo y abrir un PR hacia main cuando corresponda. Dependabot puede usar sus ramas automáticas de actualización.
+- Única rama permanente de desarrollo: `ReinierTutoriales/development`. `main` queda reservada para publicación validada. No crear ramas adicionales para cambios ordinarios; reutilizar la rama de desarrollo y abrir un PR hacia main cuando corresponda. No habilitar bots que creen ramas, commits o PR. Las auditorías automatizadas serán de solo lectura; las actualizaciones se integrarán mediante la cuenta autenticada del propietario.
 
 ## 2. Autoría y firmas
 
-- Todos los commits deben aparecer únicamente bajo la identidad del dueño del repositorio (`ReinierTutoriales`).
+- Los commits de mantenimiento propios deben realizarse exclusivamente mediante la cuenta autenticada del propietario (`ReinierTutoriales`), sin incorporar commits de bots ni falsificar firmas o autorías. Conservar las atribuciones y licencias legítimas de terceros.
 - Prohibido poner nombres de IA, herramientas o terceros en mensajes de commit, trailers (`Signed-off-by`, `Co-authored-by`) o metadatos.
 - Los mensajes de commit describen el cambio de forma factual. No atribuyen el trabajo a un agente.
 

@@ -55,7 +55,7 @@ Consultados el registro npm y los metadatos de compatibilidad el 16/10/2026 y de
 - Tras la actualización, `npm audit --json` no reporta vulnerabilidades conocidas. Es una consulta puntual de avisos, no una garantía sobre fallos desconocidos. La auditoría del 16/10/2026 sí las había reportado limpias; los advisories se publicaron en las semanas posteriores.
 - `npm outdated --json` muestra TypeScript 7.0.2 y los tipos de Node 26 como saltos disponibles. `svelte-check` 4.7.6 declara TypeScript `^5.0.0 || ^6.0.0` como peer dependency: se mantiene 6.0.3. Los tipos de Node permanecen en 24 para corresponder al Node 24 usado por CI.
 - Los paquetes de desarrollo sirven para compilar o probar. Su número en node_modules no equivale al número de bibliotecas enviadas al visitante.
-- Dependabot ya revisa npm y las acciones de GitHub. No se introducen actualizaciones mayores incompatibles para aumentar números de versión.
+- La auditoría del registro npm informa de versiones disponibles sin escribir en el repositorio. El mantenimiento de npm y las acciones de GitHub se realiza bajo la cuenta del propietario, sin PR automáticos de bots. No se introducen actualizaciones mayores incompatibles para aumentar números de versión.
 
 ## Validación y límites
 
