@@ -71,3 +71,7 @@ La API pública de PageSpeed respondió 429 por cuota diaria agotada en los inte
 - https://developers.google.com/search/docs/appearance/structured-data/article
 - https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
 - Registro npm: `npm outdated --json`, `npm audit --json`, `npm view svelte-check@4.7.6 peerDependencies --json`.
+
+## Auditoría del 10/12/2026
+
+Se retiran los estilos y datos del antiguo bloque destacado y de principios, así como la captura de VelocityCopy ya no utilizada. Las flechas de navegación usan los SVG locales existentes. Se conserva el presupuesto de 112 KiB por ruta y 200 KiB global. El workflow de calidad ejecuta auditoría de versiones npm, pruebas de navegador en tres tamaños y Lighthouse en móvil y escritorio; los informes son artefactos de CI. Los tamaños de TV simulan resolución y navegación por teclado, no certifican un televisor físico. LCP y CLS de laboratorio no equivalen a datos de campo; INP requiere interacciones reales y datos CrUX suficientes. No se introduce analítica de visitantes.

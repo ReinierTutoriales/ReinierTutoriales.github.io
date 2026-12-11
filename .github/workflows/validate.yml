@@ -13,7 +13,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -28,6 +28,33 @@ jobs:
       - run: npm run build
       - run: npm test
       - run: npm run size
+      - name: Compare registry versions (including transitive dependencies)
+        run: |
+          npm outdated --all --json > /tmp/npm-outdated.json || test "$?" = 1
+          cat /tmp/npm-outdated.json
+          node scripts/registry-audit.mjs
+      - name: Browser and Lighthouse quality audit
+        env:
+          QUALITY_TOOLS: ${{ runner.temp }}/web-quality
+        run: |
+          npm install --prefix "$QUALITY_TOOLS" --no-save --no-package-lock playwright@1.65.2 lighthouse@13.7.0
+          "$QUALITY_TOOLS/node_modules/.bin/playwright" install --with-deps chromium
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort > /tmp/portfolio-preview.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:4173/ >/dev/null
+          node scripts/browser-audit.mjs
+          export CHROME_PATH=$(node --input-type=module -e "import { chromium } from '$QUALITY_TOOLS/node_modules/playwright/index.mjs'; console.log(chromium.executablePath())")
+          for mode in mobile desktop; do
+            args=()
+            if [ "$mode" = desktop ]; then args+=(--preset=desktop); fi
+            "$QUALITY_TOOLS/node_modules/.bin/lighthouse" http://127.0.0.1:4173/ "${args[@]}" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --output=json --output-path="/tmp/lighthouse-$mode.json" --quiet
+            node scripts/lighthouse-summary.mjs "/tmp/lighthouse-$mode.json"
+          done
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         if: github.ref == 'refs/heads/main'
         with:

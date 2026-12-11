@@ -5,6 +5,6 @@
 </script>
 <div class="category-grid">
   {#each selected as tool (tool.url)}
-    <a class="category-card" href={tool.url}><span class="eyebrow">{tool.purpose}</span><h3>{tool.name}</h3><p>{tool.summary}</p><span>Proyecto de {tool.author} <span aria-hidden="true">↗</span></span></a>
+    <a class="category-card" href={tool.url}><span class="eyebrow">{tool.purpose}</span><h3>{tool.name}</h3><p>{tool.summary}</p><span>Proyecto de {tool.author} <i class="arrow-icon" data-dir="external" aria-hidden="true"></i></span></a>
   {/each}
 </div>
