@@ -9,11 +9,13 @@ const catalog = JSON.parse(await readFile('src/lib/data/projects.json', 'utf8'))
 const html = await readFile('build/index.html', 'utf8');
 
 test('el HTML prerenderizado contiene el catálogo sin ejecutar JavaScript', async () => {
+  const guidePage = await readFile('build/guias/index.html','utf8');
   for (const p of catalog.resources) {
     const path = p.repo.startsWith('Mapear-puertos-USB-') ? '/guias/mapear-usb-desde-windows/' : `https://github.com/ReinierTutoriales/${p.repo}`;
-    assert.ok(html.includes(`href="${path}"`), p.repo);
-    assert.ok(html.includes(p.name), p.name);
+    assert.ok(guidePage.includes(`href="${path}"`),p.repo);
   }
+  assert.ok(html.includes('Desarrollador independiente'));
+  assert.ok(html.includes('<h1 id="hero-title">ReinierTutoriales</h1>'));
   for (const p of catalog.projects.filter(p => p.primary)) {
     assert.ok(html.includes(p.name), p.name);
     assert.ok(html.includes('src="'+p.logo+'"'),p.repo);

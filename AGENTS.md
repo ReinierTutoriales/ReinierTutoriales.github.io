@@ -36,6 +36,8 @@ Reglas obligatorias para cualquier agente (humano o de IA) que trabaje en este r
 
 ## 6. Prioridades de producto de este repositorio
 
+- Portfolio del desarrollador independiente: identidad, proyectos seleccionados, tecnologías reales y documentación. Evitar la apariencia de tienda, textos promocionales genéricos, métricas inventadas y duplicación de contenido. Diseño sobrio, responsive y accesible; seguridad y rendimiento se evalúan conjuntamente.
+
 - HTML prerenderizado completo mediante `adapter-static`; el contenido principal debe verse sin JavaScript.
 - Presupuestos: 112 KiB de JS precargado por ruta y 200 KiB de bundle global de JS/CSS. `npm run size` lo informa.
 - Solo los metadatos de la ruta actual llegan al cliente; fichas, JSON-LD y contenido editorial permanecen en módulos `.server.ts`.
