@@ -9,13 +9,14 @@ const systemTitles: Record<string, string> = { windows:'Windows: copia de archiv
 export const publicPages: SeoPage[] = [
   { path:'/', label:'Inicio', title:'ReinierTutoriales | Desarrollador de software', description:'Portfolio de ReinierTutoriales, desarrollador independiente de software para Windows y Android TV. Proyectos de código abierto, documentación técnica y repositorios.' },
   { path:'/sistemas/', label:'Sistemas', title:'Windows, macOS, Linux y Android TV | ReinierTutoriales', description:'Encuentra aplicaciones, herramientas y documentación por sistema: Windows, macOS, Linux y Android TV. Consulta requisitos y proyectos originales.' },
-  { path:'/aplicaciones/', label:'Aplicaciones', title:'Aplicaciones para Windows y Android TV | ReinierTutoriales', description:'Explora VireoFlux TV, VelocityCopy, RepartoCopier, NF DNS VPN, VireoLumaTV, W11DownloaderPro y ColorFix: funciones, plataformas, estado y código de cada proyecto.' },
+  { path:'/aplicaciones/', label:'Aplicaciones', title:'Aplicaciones para Windows y Android TV | ReinierTutoriales', description:'VireoFlux TV, VelocityCopy, VireoLumaTV y RepartoCopier: proyectos de software para Windows y Android TV, con documentación y código fuente.' },
   { path:'/herramientas/', label:'Herramientas', title:'Herramientas para OpenCore, plist y USB | ReinierTutoriales', description:'Conoce ProperTree, OCAuxiliaryTools y WinDiskWriter: para qué sirven, qué sistemas admiten y dónde consultar sus requisitos en los proyectos oficiales.' },
   { path:'/guias/', label:'Guías', title:'Guías de Windows, macOS y OpenCore | ReinierTutoriales', description:'Sigue guías de descargas reanudables en Windows y mapeo USB para macOS. Consulta requisitos, pasos, solución de problemas y documentación de OpenCore.' },
   ...guides.map(guide => ({path:guidePath(guide.slug), label:guide.label, title:`${guide.seoTitle} | ReinierTutoriales`, description:guide.description,modifiedAt:guide.modifiedAt,parent:{name:'Guías',path:'/guias/'}})),
   ...systems.map(system => ({path:`/sistemas/${system.slug}/`,label:system.name,title:`${systemTitles[system.slug]} | ReinierTutoriales`,description:system.description,parent:{name:'Sistemas',path:'/sistemas/'}})),
   ...Object.values(projectDetails).map(project => ({path:`/aplicaciones/${project.slug}/`,label:project.title.split(':')[0],title:`${project.seoTitle} | ReinierTutoriales`,description:project.description,parent:{name:'Aplicaciones',path:'/aplicaciones/'}}))
 ];
+export const portfolioPages = publicPages.filter(page => ['/', '/aplicaciones/vireoflux-tv/', '/aplicaciones/velocitycopy/', '/aplicaciones/vireolumatv/', '/aplicaciones/repartocopier/'].includes(page.path));
 export function pageMetadata(path: string) {
   const page = publicPages.find(page => page.path === path);
   if (!page) throw new Error(`SEO sin configurar: ${path}`);
@@ -43,6 +44,6 @@ export const safeJsonLd = (value: unknown) => JSON.stringify(value).replace(/</g
 
 export function createSeo(path: string) {
   if (!publicPages.some(page => page.path === path)) return null;
-  return { ...pageMetadata(path), kind: guides.some(guide => guidePath(guide.slug) === path) ? 'article' : 'website', jsonLd: safeJsonLd(structuredData(path)) };
+  return { ...pageMetadata(path), indexed: portfolioPages.some(page => page.path === path), kind: guides.some(guide => guidePath(guide.slug) === path) ? 'article' : 'website', jsonLd: safeJsonLd(structuredData(path)) };
 }
 export type SeoData = ReturnType<typeof createSeo>;

@@ -5,7 +5,7 @@ const { chromium } = await import(pathToFileURL(process.env.QUALITY_TOOLS + '/no
 const base = 'http://127.0.0.1:4173';
 const xml = await (await fetch(base + '/sitemap.xml')).text();
 const routes = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname);
-assert.ok(routes.length >= 18);
+assert.equal(routes.length,5);
 const browser = await chromium.launch({args:['--no-sandbox']});
 try {
   await mkdir('/tmp/portfolio-screenshots',{recursive:true});
@@ -22,7 +22,7 @@ try {
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth+1);
         assert.equal(overflow,false,name+' '+colorScheme+' '+route);
         assert.equal(await page.locator('h1').count(),1,route);
-        if (['/','/aplicaciones/','/aplicaciones/vireoflux-tv/','/guias/'].includes(route)) {
+        if (routes.includes(route)) {
           await page.screenshot({path:'/tmp/portfolio-screenshots/'+name+'-'+colorScheme+'-'+(route.replaceAll('/','-')||'home')+'.png',fullPage:true});
         }
       }
