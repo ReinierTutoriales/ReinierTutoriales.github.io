@@ -71,7 +71,7 @@ No hay fuentes remotas, analítica, servidor de aplicación ni llamadas a GitHub
 
 Un `manifest.webmanifest` y un service worker ligero (`static/sw.js`) permiten la instalación como aplicación y mejoran la carga recurrente en producción. El SW usa *network-first* para navegaciones (no sirve HTML obsoleto) y *cache-first* solo para activos con hash inmutables; no hay shell SPA ni caché ofuscada. Se registra únicamente en producción, desde `Pwa.svelte`, y degrada sin interrumpir si el contexto no admite SW.
 
-La captura procede de `VelocityCopy/docs/screenshots/transfer-compact.png`, rama `main`, consultada el 16/10/2026 y convertida a WebP. Sus cifras son ilustrativas; no son un benchmark. Se mantienen los enlaces comunitarios originales.
+La captura procede de `VelocityCopy/docs/screenshots/transfer-compact.png`, rama `main`, consultada el 16/10/2026 y convertida a WebP. Sus cifras son ilustrativas; no son un benchmark. GitHub enlaza al código y X (`@reilaz0`) es el único perfil social mostrado.
 
 Análisis editorial de los 23 repositorios públicos: [docs/AUDIT.md](docs/AUDIT.md).
 
