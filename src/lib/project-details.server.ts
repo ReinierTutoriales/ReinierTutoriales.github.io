@@ -1,5 +1,12 @@
 import { projectSlugs } from './project-paths.js';
 export const projectDetails = {
+  'VireoFlux-TV': {
+    slug: projectSlugs["VireoFlux-TV"], seoTitle: 'VireoFlux TV: cliente de YouTube para Android TV', title: 'VireoFlux TV: reproducción de YouTube en Android TV',
+    description: 'Cliente independiente basado en Cobalt para Android TV y Google TV, con FluxShield, controles de reproducción y funciones opcionales de comunidad.',
+    use: 'Para reproducir YouTube desde el televisor con controles diseñados para el mando.',
+    features: ['Filtrado nativo FluxShield y reglas firmadas.', 'Ajustes de velocidad, cola y estilo de subtítulos.', 'Funciones opcionales FluxSkip y ClearView.'],
+    scope: 'El APK publicado es ARM de 32 bits (armeabi-v7a). Las opciones de pantalla dependen del dispositivo; es un cliente independiente, no una aplicación oficial de YouTube.'
+  },
   VelocityCopy: {
     slug: projectSlugs["VelocityCopy"], seoTitle: 'VelocityCopy: copia de archivos en Windows', title: 'VelocityCopy: copia y movimiento de archivos para Windows 11',
     description: 'Conoce VelocityCopy para Windows 11: cola de transferencias, pausa, reanudación, gestión de conflictos y recuperación del trabajo pendiente.',

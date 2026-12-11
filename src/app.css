@@ -485,33 +485,6 @@
     &:focus-visible { outline:none }
   }
 
-  .featured {
-    grid-column:1/-1;
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    background:var(--feature);
-    color:var(--feature-ink);
-    & .project-body { padding:40px }
-    & h3 { font-size:2.75rem; letter-spacing:-.045em }
-    & .project-detail,& .project-meta,& .stack { color:var(--feature-muted) }
-    & .project-summary { color:var(--feature-ink) }
-    & .project-link { border-color:var(--hairline); color:var(--feature-hover) }
-    & .kind { background:var(--fill); color:var(--feature-ink) }
-    & a:hover { color:var(--feature-hover) }
-  }
-  .product-visual {
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    gap:16px;
-    padding:32px 40px;
-    background:var(--feature-visual);
-    border-left:1px solid var(--line);
-    & img { width:min(100%,461px); border-radius:var(--r-sm); outline:1px solid var(--hairline); outline-offset:-1px }
-    & figcaption { color:var(--feature-muted); font-size:.75rem; max-width:400px; line-height:1.5; text-align:center }
-  }
-
   /* Listas tipo tabla agrupada (UITableView inset). */
   .resource-list {
     list-style:none;
@@ -895,3 +868,14 @@
   .table-scroll table { min-width:0; font-size:.75rem }
   .table-scroll th,.table-scroll td { padding:8px }
 }
+
+.social-identity { display:inline-flex; align-items:center; gap:8px; }
+
+
+.platform-identity { display:inline-flex; align-items:center; gap:8px; }
+.ui-icon { display:inline-block; width:18px; height:18px; flex:none; background:currentColor; mask:var(--icon) center/contain no-repeat; }
+.ui-icon[data-icon="x"] { --icon:url('/icons/x.svg'); }
+.ui-icon[data-icon="github"] { --icon:url('/icons/github.svg'); }
+.ui-icon[data-icon="windows"] { --icon:url('/icons/windows.svg'); }
+.ui-icon[data-icon="tv"] { --icon:url('/icons/tv.svg'); }
+@media (forced-colors:active) { .ui-icon { background:CanvasText; forced-color-adjust:none; } }

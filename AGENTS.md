@@ -6,7 +6,7 @@ Reglas obligatorias para cualquier agente (humano o de IA) que trabaje en este r
 
 - No crear, pushear ni referenciar ramas cuyo nombre contenga nombres de IA, modelos, herramientas o identidades que no sean del dueño.
 - Prohibido: `claude-*`, `gpt-*`, `grok-*`, `ai-*`, `agent-*`, `copilot-*`, `cursor-*` y similares.
-- Solo nombres descriptivos y neutrales que describan el cambio. El prefijo vigente en este repositorio es `fix/`, `add/`, `site/` o similar descriptivo (ej. `fix-shared-memory`, `add-dacp-control`).
+- Única rama permanente de desarrollo: `ReinierTutoriales/development`. `main` queda reservada para publicación validada. No crear ramas adicionales para cambios ordinarios; reutilizar la rama de desarrollo y abrir un PR hacia main cuando corresponda. Dependabot puede usar sus ramas automáticas de actualización.
 
 ## 2. Autoría y firmas
 

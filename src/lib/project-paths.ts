@@ -1,4 +1,5 @@
 export const projectSlugs = {
+  "VireoFlux-TV": "vireoflux-tv",
   "VelocityCopy": "velocitycopy",
   "disk-duplicator": "repartocopier",
   "nfdnsvpn": "nf-dns-vpn",

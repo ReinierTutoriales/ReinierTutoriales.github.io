@@ -44,6 +44,8 @@ npm test
 
 ## Publicación
 
+La única rama permanente de desarrollo es `ReinierTutoriales/development`; `main` publica producción. Los PR hacia `main` validan el código sin desplegar.
+
 El workflow **SvelteKit Pages** instala con `npm ci`, verifica tipos y compilación, ejecuta las pruebas y publica únicamente el directorio `build/`. Los PR no publican. La publicación de `main` usa el entorno `github-pages` y los permisos `pages: write` e `id-token: write`; el job de build solo lee código.
 
 Antes del primer despliegue, en Settings → Pages → Build and deployment → Source, seleccionar GitHub Actions. Ese cambio administrativo no puede hacerse con los permisos del GITHUB_TOKEN. El workflow no guarda credenciales ni necesita un PAT. Las acciones oficiales están fijadas por SHA y Dependabot propone sus actualizaciones junto con las dependencias npm.
@@ -52,8 +54,10 @@ No se versionan `build/`, `.svelte-kit/` ni `node_modules/`. El repositorio es u
 
 ## Secciones y apariencia
 
+La portada prioriza VireoFlux TV, VelocityCopy, VireoLumaTV y RepartoCopier. El catálogo completo conserva los demás proyectos; el perfil de X es `@reilaz0`.
+
 - `/sistemas/`: Windows, macOS, Linux y Android TV, con páginas propias para cada plataforma.
-- `/aplicaciones/`: catálogo de seis proyectos con filtros por plataforma y comparación por tarea.
+- `/aplicaciones/`: catálogo de siete proyectos con filtros por plataforma y comparación por tarea.
 - `/herramientas/`: ProperTree, OCAuxiliaryTools y WinDiskWriter, atribuidos a sus autores y enlazados a sus repositorios originales.
 - `/guias/`: guías propias de mapeo USB y descargas reanudables, más documentación de OpenCore, conectividad y hardware.
 
@@ -63,20 +67,20 @@ El selector permite Sistema, Claro y Oscuro. `static/theme.js` resuelve el tema 
 
 ## Contenido y rendimiento
 
-El HTML prerenderizado contiene todos los proyectos sin ejecutar JS. Los filtros se activan tras montar Svelte y mantienen botones nativos, estado de selección y anuncio de resultados. Sin JS se ve el catálogo completo.
+La portada muestra cuatro proyectos prioritarios sin filtros interactivos. El catálogo completo de aplicaciones conserva filtros accesibles y contenido prerenderizado visible sin JavaScript. La iconografía de plataformas y perfiles usa SVG locales con color del tema.
 
 No hay fuentes remotas, analítica, servidor de aplicación ni llamadas a GitHub desde el navegador. El framework genera activos con hash para caché y CSP con hashes para su arranque. No se habilitan funcionalidades experimentales ni una SPA vacía como fallback.
 
 Un `manifest.webmanifest` y un service worker ligero (`static/sw.js`) permiten la instalación como aplicación y mejoran la carga recurrente en producción. El SW usa *network-first* para navegaciones (no sirve HTML obsoleto) y *cache-first* solo para activos con hash inmutables; no hay shell SPA ni caché ofuscada. Se registra únicamente en producción, desde `Pwa.svelte`, y degrada sin interrumpir si el contexto no admite SW.
 
-La captura procede de `VelocityCopy/docs/screenshots/transfer-compact.png`, rama `main`, consultada el 16/10/2026 y convertida a WebP. Sus cifras son ilustrativas; no son un benchmark. Se mantienen los enlaces comunitarios originales.
+GitHub enlaza al código y X (`@reilaz0`) es el único perfil social mostrado.
 
 Análisis editorial de los 23 repositorios públicos: [docs/AUDIT.md](docs/AUDIT.md).
 
 
 ## SEO y páginas de aplicaciones
 
-Cada aplicación tiene una ficha en `/aplicaciones/<slug>/` con funciones, uso, compatibilidad y alcance. `src/lib/project-details.server.ts` mantiene el contenido y `src/lib/seo.server.ts` centraliza títulos, descripciones, canónicas y las diecisiete rutas públicas del sitemap. Las páginas incluyen Open Graph, Twitter y datos estructurados coherentes con su contenido. Detalles y límites de validación en [docs/SEO.md](docs/SEO.md).
+Cada aplicación tiene una ficha en `/aplicaciones/<slug>/` con funciones, uso, compatibilidad y alcance. `src/lib/project-details.server.ts` mantiene el contenido y `src/lib/seo.server.ts` centraliza títulos, descripciones, canónicas y las dieciocho rutas públicas del sitemap. Las páginas incluyen Open Graph, Twitter y datos estructurados coherentes con su contenido. Detalles y límites de validación en [docs/SEO.md](docs/SEO.md).
 
 
 Pages utiliza GitHub Actions como única fuente de publicación y `https://reiniertutoriales.com` como dominio personalizado con HTTPS obligatorio. Se conserva el registro TXT de verificación en DNS.
