@@ -17,11 +17,11 @@ Svelte-check, build estático y 30 pruebas: diecinueve de salida estática/servi
 
 Estas comprobaciones no equivalen a una validación externa de Rich Results Test ni a la inspección de URLs de Search Console. No se ha medido Lighthouse, Core Web Vitals, posiciones ni tráfico orgánico. No se añaden ratings, reseñas, ofertas, FAQ o acciones de búsqueda que el sitio no ofrezca.
 
-La publicación técnica permite el rastreo, pero Google decide cuándo rastrea, qué indexa y cómo presenta cada resultado. La canónica actual es `https://reiniertutoriales.github.io/`; el dominio reiniertutoriales.com conserva su función y contenido actual. No se cambia DNS ni se declara una migración de dominio que no se haya realizado.
+La publicación técnica permite el rastreo, pero Google decide cuándo rastrea, qué indexa y cómo presenta cada resultado. La canónica actual es `https://reiniertutoriales.com/`. El dominio personalizado está verificado en GitHub Pages y HTTPS es obligatorio. La dirección anterior de GitHub Pages debe redirigir al dominio oficial.
 
 ## Seguimiento tras publicar
 
-En Search Console del propietario, enviar `https://reiniertutoriales.github.io/sitemap.xml` y revisar indexación e inspección de las fichas. El acceso a esa propiedad no está disponible en el conector usado para este trabajo; no se afirma que el sitemap se haya enviado ni que las URLs estén indexadas.
+En Search Console del propietario, enviar `https://reiniertutoriales.com/sitemap.xml` y revisar indexación e inspección de las fichas. El acceso a esa propiedad no está disponible en el conector usado para este trabajo; no se afirma que el sitemap se haya enviado ni que las URLs estén indexadas.
 
 ## Documentación oficial consultada
 

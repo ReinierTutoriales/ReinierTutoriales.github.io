@@ -1,6 +1,6 @@
 # ReinierTutoriales · Portal con SvelteKit
 
-Web pública: **https://reiniertutoriales.github.io/**
+Web pública: **https://reiniertutoriales.com/**
 
 Aplicaciones para Windows y Android TV, herramientas de sistema y documentación de macOS. Se distinguen proyectos propios, derivados y experimentales.
 
@@ -57,7 +57,7 @@ No se versionan `build/`, `.svelte-kit/` ni `node_modules/`. El repositorio es u
 - `/herramientas/`: ProperTree, OCAuxiliaryTools y WinDiskWriter, atribuidos a sus autores y enlazados a sus repositorios originales.
 - `/guias/`: guías propias de mapeo USB y descargas reanudables, más documentación de OpenCore, conectividad y hardware.
 
-Esta organización toma los ejes temáticos de reiniertutoriales.com, sin reproducir categorías, hilos, cuentas ni funciones del foro. El enlace a la web original se conserva. El sitemap se genera con las rutas nativas; no incluye la página de recuperación.
+Esta organización toma los ejes temáticos de reiniertutoriales.com, sin reproducir categorías, hilos, cuentas ni funciones del foro. Desde diciembre de 2026 el dominio aloja este portal; el enlace al foro anterior ya no se mantiene. El sitemap se genera con las rutas nativas; no incluye la página de recuperación.
 
 El selector permite Sistema, Claro y Oscuro. `static/theme.js` resuelve el tema antes de cargar el contenido, guarda la preferencia en localStorage y escucha los cambios del sistema y de otras pestañas. Si el almacenamiento está bloqueado, el tema sigue funcionando en memoria. Sin JavaScript, CSS sigue el esquema del sistema. Las paletas comparten tokens para superficies, texto, botones, foco y selección. Las pruebas verifican el contraste de los pares de color principales, sin sustituir una auditoría visual completa.
 
@@ -79,7 +79,7 @@ Análisis editorial de los 23 repositorios públicos: [docs/AUDIT.md](docs/AUDIT
 Cada aplicación tiene una ficha en `/aplicaciones/<slug>/` con funciones, uso, compatibilidad y alcance. `src/lib/project-details.server.ts` mantiene el contenido y `src/lib/seo.server.ts` centraliza títulos, descripciones, canónicas y las diecisiete rutas públicas del sitemap. Las páginas incluyen Open Graph, Twitter y datos estructurados coherentes con su contenido. Detalles y límites de validación en [docs/SEO.md](docs/SEO.md).
 
 
-Si Pages conserva temporalmente la publicación por rama, el job de despliegue detecta ese modo y espera al flujo heredado del mismo commit antes de publicar SvelteKit. Así se evita que el artefacto de Jekyll sobrescriba la web compilada. El permiso adicional `actions: read` se usa únicamente para consultar ese estado. Cambiar Source a GitHub Actions sigue siendo la configuración recomendada para evitar el trabajo duplicado.
+Pages utiliza GitHub Actions como única fuente de publicación y `https://reiniertutoriales.com` como dominio personalizado con HTTPS obligatorio. Se conserva el registro TXT de verificación en DNS.
 
 
 ## Revisión editorial y guías
