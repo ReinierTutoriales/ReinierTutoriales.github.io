@@ -16,6 +16,7 @@ export const publicPages: SeoPage[] = [
   ...systems.map(system => ({path:`/sistemas/${system.slug}/`,label:system.name,title:`${systemTitles[system.slug]} | ReinierTutoriales`,description:system.description,parent:{name:'Sistemas',path:'/sistemas/'}})),
   ...Object.values(projectDetails).map(project => ({path:`/aplicaciones/${project.slug}/`,label:project.title.split(':')[0],title:`${project.seoTitle} | ReinierTutoriales`,description:project.description,parent:{name:'Aplicaciones',path:'/aplicaciones/'}}))
 ];
+export const portfolioPages = publicPages.filter(page => ['/', '/aplicaciones/vireoflux-tv/', '/aplicaciones/velocitycopy/', '/aplicaciones/vireolumatv/', '/aplicaciones/repartocopier/'].includes(page.path));
 export function pageMetadata(path: string) {
   const page = publicPages.find(page => page.path === path);
   if (!page) throw new Error(`SEO sin configurar: ${path}`);
@@ -43,6 +44,6 @@ export const safeJsonLd = (value: unknown) => JSON.stringify(value).replace(/</g
 
 export function createSeo(path: string) {
   if (!publicPages.some(page => page.path === path)) return null;
-  return { ...pageMetadata(path), kind: guides.some(guide => guidePath(guide.slug) === path) ? 'article' : 'website', jsonLd: safeJsonLd(structuredData(path)) };
+  return { ...pageMetadata(path), indexed: portfolioPages.some(page => page.path === path), kind: guides.some(guide => guidePath(guide.slug) === path) ? 'article' : 'website', jsonLd: safeJsonLd(structuredData(path)) };
 }
 export type SeoData = ReturnType<typeof createSeo>;

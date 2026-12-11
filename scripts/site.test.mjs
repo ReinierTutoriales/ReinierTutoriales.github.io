@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { readFile, access, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { createHash } from 'node:crypto';
-import { compile } from 'svelte/compiler';
 
 const catalog = JSON.parse(await readFile('src/lib/data/projects.json', 'utf8'));
 const html = await readFile('build/index.html', 'utf8');
@@ -25,6 +24,7 @@ test('el HTML prerenderizado contiene el catálogo sin ejecutar JavaScript', asy
   }
   assert.ok(html.includes('https://x.com/reilaz0'));
   assert.ok(html.includes('data-icon="x"'));
+  assert.doesNotMatch(html, /href="\/(?:guias|sistemas|herramientas)\//);
   assert.ok(html.includes('data-icon="github"'));
   assert.ok(html.includes('data-icon="windows"'));
   assert.ok(html.includes('data-icon="tv"'));
@@ -70,14 +70,6 @@ test('CSP permite por hash los scripts de arranque y prohíbe scripts arbitrario
     assert.ok(csp.includes(hash), 'El arranque de SvelteKit quedaría bloqueado por la CSP');
   }
 });
-test('Svelte compila el catálogo en modo cliente con estado reactivo y accesibilidad', async () => {
-  const source = await readFile('src/lib/components/ProjectCatalog.svelte','utf8');
-  const compiled = compile(source, { filename: 'ProjectCatalog.svelte', generate: 'client', runes: true });
-  assert.equal(compiled.warnings.length, 0);
-  assert.ok(compiled.js.code.includes('aria-pressed'));
-  assert.ok(compiled.js.code.includes('aria-live'));
-  assert.ok(source.includes('hidden={!ready}'));
-});
 test('el bundle publicado se mantiene acotado y sin fuentes externas', async () => {
   let bytes = 0;
   async function walk(path) {
@@ -98,7 +90,7 @@ test('todas las secciones y sistemas tienen HTML propio y aparecen en el sitemap
   for (const path of paths) {
     const page = await readFile(`build/${path}/index.html`,'utf8');
     assert.equal((page.match(/<h1\b/g) || []).length,1,path);
-    assert.ok(sitemap.includes(`https://reiniertutoriales.com/${path}/`),path);
+    assert.ok(!sitemap.includes(`https://reiniertutoriales.com/${path}/`),path);
     assert.doesNotMatch(page,/\/threads\/|\/forums\//);
     assert.ok(page.includes('src="/theme.js"'));
   }
@@ -150,10 +142,10 @@ test('las paletas mantienen contraste de texto de al menos 4.5:1', async () => {
   }
 });
 
-test('SEO completo y único en las 18 páginas indexables', async () => {
+test('SEO completo y único en las cinco páginas del portfolio', async () => {
   const sitemap = await readFile('build/sitemap.xml','utf8');
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-  assert.equal(urls.length,18);
+  assert.equal(urls.length,5);
   assert.ok(urls.every(url => new URL(url).origin === 'https://reiniertutoriales.com'));
   assert.ok((await readFile('build/robots.txt','utf8')).includes('Sitemap: https://reiniertutoriales.com/sitemap.xml'));
   assert.doesNotMatch(sitemap, /reiniertutoriales\.github\.io/i);
@@ -194,15 +186,8 @@ test('navegación activa y destinos internos válidos en todas las páginas púb
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
   for (const url of urls) {
     const page = await readFile(resolve('build',new URL(url).pathname.slice(1),'index.html'),'utf8');
-    const nav = page.match(/<nav\b[^>]*aria-label="Navegación principal"[^>]*>([\s\S]*?)<\/nav>/)[1];
-    const path = new URL(url).pathname;
-    const expected = path === '/' ? 0 : 1;
-    assert.equal((nav.match(/aria-current=/g)||[]).length,expected,url);
-    if (expected) {
-      const rootPath = '/' + path.split('/')[1] + '/';
-      const current = path === rootPath ? 'page' : 'location';
-      assert.ok(nav.includes(`href="${rootPath}" aria-current="${current}"`),url);
-    }
+    assert.ok(page.includes('aria-label="ReinierTutoriales, inicio"'),url);
+    assert.doesNotMatch(page, /class="mobile-menu"|class="desktop-nav"/);
     const ids = [...page.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
     assert.equal(new Set(ids).size,ids.length,url);
     for (const [,href] of page.matchAll(/\bhref="([^"]+)"/g)) {
@@ -221,8 +206,8 @@ test('navegación activa y destinos internos válidos en todas las páginas púb
 
 test('guías, comparación y fichas ofrecen contenido útil sin JavaScript', async () => {
   const applications = await readFile('build/aplicaciones/index.html','utf8');
-  assert.ok(applications.includes('Comparación de aplicaciones'));
-  assert.equal((applications.match(/scope="row"/g)||[]).length,7);
+  assert.ok(applications.includes('Proyectos seleccionados'));
+  assert.equal((applications.match(/data-category=/g)||[]).length,4);
   for (const slug of ['vireoflux-tv','velocitycopy','repartocopier','nf-dns-vpn','vireolumatv','w11downloaderpro','colorfix']) {
     const page = await readFile(`build/aplicaciones/${slug}/index.html`,'utf8');
     for (const text of ['Requisitos','Cómo empezar','Compatibilidad y alcance','Descargas y documentación','README revisado']) assert.ok(page.includes(text),`${slug}: ${text}`);
@@ -240,7 +225,7 @@ test('cada página limita el JavaScript inicial a 112 KiB', async () => {
   const { promisify } = await import('node:util');
   const { stdout } = await promisify(execFile)(process.execPath,['scripts/asset-sizes.mjs']);
   const report = JSON.parse(stdout);
-  assert.equal(report.pages.length,18);
+  assert.equal(report.pages.length,5);
   for (const page of report.pages) {
     assert.ok(page.preloaded_js_bytes > 0,page.path);
     assert.ok(page.preloaded_js_bytes <= 112*1024,`${page.path}: ${page.preloaded_js_bytes} bytes de JS inicial`);

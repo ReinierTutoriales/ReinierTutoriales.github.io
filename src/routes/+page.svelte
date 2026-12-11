@@ -13,17 +13,15 @@
       <a class="text-link" href="https://x.com/reilaz0"><i class="ui-icon" data-icon="x" aria-hidden="true"></i> @reilaz0 <i class="arrow-icon" data-dir="external" aria-hidden="true"></i></a>
     </div>
   </div>
-  <aside class="developer-stack" aria-label="Áreas de desarrollo">
-    <p class="eyebrow">Áreas de desarrollo</p>
-    <p>Software de escritorio · Multimedia · Motores nativos</p>
+  <div class="developer-stack">
     <p class="stack">C++ · C# · Kotlin · Rust</p>
-  </aside>
+  </div>
 </section>
 
 <section class="portfolio-products container" id="proyectos" aria-labelledby="projects-title">
   <div class="section-heading">
     <div><p class="eyebrow">Trabajo seleccionado</p><h2 id="projects-title">Proyectos</h2></div>
-    <a class="text-link" href="/aplicaciones/">Todos los proyectos <i class="arrow-icon" aria-hidden="true"></i></a>
+
   </div>
   <div class="project-grid">
     {#each projects.filter(p => p.primary) as project (project.repo)}

@@ -1,10 +1,10 @@
 'use strict';
 
-const VERSION = 'rt-v4';
+const VERSION = 'rt-v5';
 const SHELL_CACHE = `${VERSION}-shell`;
 const ASSET_CACHE = `${VERSION}-assets`;
 const OWN_CACHE = /^rt-v\d+-(?:shell|assets)$/;
-const NAVIGATIONS = ['/', '/sistemas/', '/aplicaciones/', '/herramientas/', '/guias/'];
+const NAVIGATIONS = ['/'];
 const MUTABLE_PREFIXES = ['/_app/', '/imagenes/', '/icons/', '/brand/'];
 const MUTABLE_FILES = new Set(['/theme.js', '/favicon.png', '/manifest.webmanifest']);
 

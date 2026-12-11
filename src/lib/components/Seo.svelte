@@ -6,6 +6,7 @@
 <svelte:head>
 {#if metadata}
   <title>{metadata.title}</title>
+  {#if !metadata.indexed}<meta name="robots" content="noindex,follow">{/if}
   <meta name="description" content={metadata.description}>
   <link rel="canonical" href={metadata.canonical}>
   <meta property="og:type" content={metadata.kind}>

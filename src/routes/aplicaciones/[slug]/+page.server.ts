@@ -10,6 +10,6 @@ export function load({ params }: { params: { slug: string } }) {
   const [repo,detail] = entry;
   const project = projects.find(project => project.repo === repo);
   if (!project) error(404,'Proyecto no encontrado');
-  const related = projects.filter(p => p.category === project.category && p.repo !== repo).slice(0,2).map(p => ({name:p.name,path:projectPath(p.repo)}));
+  const related = projects.filter(p => p.primary && p.category === project.category && p.repo !== repo).slice(0,2).map(p => ({name:p.name,path:projectPath(p.repo)}));
   return {project, detail:projectDetails[repo as ProjectRepo], editorial:projectEditorial[repo as ProjectRepo], related};
 }

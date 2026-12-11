@@ -1,12 +1,12 @@
-# ReinierTutoriales · Portal con SvelteKit
+# ReinierTutoriales · Portfolio de desarrollo
 
 Web pública: **https://reiniertutoriales.com/**
 
-Aplicaciones para Windows y Android TV, herramientas de sistema y documentación de macOS. Se distinguen proyectos propios, derivados y experimentales.
+Portfolio de cuatro proyectos de software para Windows y Android TV. Las direcciones históricas siguen funcionando, fuera de la navegación y del sitemap.
 
 ## Stack
 
-- SvelteKit 3.4 + Svelte 5, TypeScript 6 y Vite 8.
+- SvelteKit 3.5 + Svelte 5, TypeScript 6 y Vite 8.
 - `adapter-static` con prerenderizado completo. GitHub Pages sirve HTML y activos; no necesita servidor Node.
 - Componentes con runes (`$state`, `$derived`, `$props`) y subpath imports `#lib`.
 - Configuración actual en `vite.config.ts`, TypeScript extiende `$app/tsconfig`.
@@ -31,7 +31,7 @@ npm run build
 npm test
 ```
 
-`check` ejecuta el verificador de Svelte y TypeScript. `build` genera `build/` y una página 404 estática. Los tests verifican contenido prerenderizado, catálogo, enlaces, activos, hashes CSP, compilación y presupuesto del bundle. Vitest, Testing Library y jsdom prueban los filtros con componentes Svelte reales. Estas pruebas de DOM no sustituyen la comprobación visual en navegadores ni lectores de pantalla.
+`check` ejecuta el verificador de Svelte y TypeScript. `build` genera `build/` y una página 404 estática. Los tests verifican contenido prerenderizado, catálogo, enlaces, activos, hashes CSP, compilación y presupuesto del bundle. Vitest, Testing Library y jsdom prueban componentes Svelte reales. Estas pruebas de DOM no sustituyen la comprobación visual en navegadores ni lectores de pantalla.
 
 ## Estructura
 
@@ -39,7 +39,7 @@ npm test
 - `src/lib/components/`: cabecera, pie, catálogo y tarjeta de proyecto.
 - `src/lib/data/projects.json`: catálogo editorial contrastado con los repositorios públicos.
 - `src/app.css`: diseño adaptable con fuentes del sistema.
-- `static/`: logo conservado, captura real de VelocityCopy, robots y sitemap.
+- `static/`: logotipos locales, robots y recursos PWA.
 - `scripts/`: comprobaciones de salida y preparación de 404.
 
 ## Publicación
@@ -54,20 +54,13 @@ No se versionan `build/`, `.svelte-kit/` ni `node_modules/`. El repositorio es u
 
 ## Secciones y apariencia
 
-La portada prioriza VireoFlux TV, VelocityCopy, VireoLumaTV y RepartoCopier. El catálogo completo conserva los demás proyectos; el perfil de X es `@reilaz0`.
+La portada presenta VireoFlux TV, VelocityCopy, VireoLumaTV y RepartoCopier. No hay menú desplegable ni directorio de herramientas de terceros en el portfolio. Las fichas individuales mantienen sus rutas; las demás páginas son archivo no indexado. X es el único perfil social.
 
-- `/sistemas/`: Windows, macOS, Linux y Android TV, con páginas propias para cada plataforma.
-- `/aplicaciones/`: catálogo de siete proyectos con filtros por plataforma y comparación por tarea.
-- `/herramientas/`: ProperTree, OCAuxiliaryTools y WinDiskWriter, atribuidos a sus autores y enlazados a sus repositorios originales.
-- `/guias/`: guías propias de mapeo USB y descargas reanudables, más documentación de OpenCore, conectividad y hardware.
-
-Esta organización toma los ejes temáticos de reiniertutoriales.com, sin reproducir categorías, hilos, cuentas ni funciones del foro. Desde diciembre de 2026 el dominio aloja este portal; el enlace al foro anterior ya no se mantiene. El sitemap se genera con las rutas nativas; no incluye la página de recuperación.
-
-El selector permite Sistema, Claro y Oscuro. `static/theme.js` resuelve el tema antes de cargar el contenido, guarda la preferencia en localStorage y escucha los cambios del sistema y de otras pestañas. Si el almacenamiento está bloqueado, el tema sigue funcionando en memoria. Sin JavaScript, CSS sigue el esquema del sistema. Las paletas comparten tokens para superficies, texto, botones, foco y selección. Las pruebas verifican el contraste de los pares de color principales, sin sustituir una auditoría visual completa.
+El selector permite Claro y Oscuro; inicialmente respeta el sistema. `static/theme.js` resuelve el tema antes de cargar el contenido, guarda la preferencia en localStorage y escucha los cambios del sistema y de otras pestañas. Si el almacenamiento está bloqueado, el tema sigue funcionando en memoria. Sin JavaScript, CSS sigue el esquema del sistema. Las paletas comparten tokens para superficies, texto, botones, foco y selección. Las pruebas verifican el contraste de los pares de color principales, sin sustituir una auditoría visual completa.
 
 ## Contenido y rendimiento
 
-La portada muestra cuatro proyectos prioritarios sin filtros interactivos. El catálogo completo de aplicaciones conserva filtros accesibles y contenido prerenderizado visible sin JavaScript. La iconografía de plataformas y perfiles usa SVG locales con color del tema.
+La portada y la ruta histórica de aplicaciones muestran los cuatro proyectos sin filtros interactivos; el contenido es visible sin JavaScript. La iconografía de plataformas y perfiles usa SVG locales con color del tema.
 
 No hay fuentes remotas, analítica, servidor de aplicación ni llamadas a GitHub desde el navegador. El framework genera activos con hash para caché y CSP con hashes para su arranque. No se habilitan funcionalidades experimentales ni una SPA vacía como fallback.
 
@@ -80,7 +73,7 @@ Análisis editorial de los 23 repositorios públicos: [docs/AUDIT.md](docs/AUDIT
 
 ## SEO y páginas de aplicaciones
 
-Cada aplicación tiene una ficha en `/aplicaciones/<slug>/` con funciones, uso, compatibilidad y alcance. `src/lib/project-details.server.ts` mantiene el contenido y `src/lib/seo.server.ts` centraliza títulos, descripciones, canónicas y las dieciocho rutas públicas del sitemap. Las páginas incluyen Open Graph, Twitter y datos estructurados coherentes con su contenido. Detalles y límites de validación en [docs/SEO.md](docs/SEO.md).
+Cada aplicación tiene una ficha en `/aplicaciones/<slug>/` con funciones, uso, compatibilidad y alcance. `src/lib/project-details.server.ts` mantiene el contenido y `src/lib/seo.server.ts` centraliza títulos, descripciones, canónicas y las cinco rutas indexadas del sitemap. Las páginas incluyen Open Graph, Twitter y datos estructurados coherentes con su contenido. Detalles y límites de validación en [docs/SEO.md](docs/SEO.md).
 
 
 Pages utiliza GitHub Actions como única fuente de publicación y `https://reiniertutoriales.com` como dominio personalizado con HTTPS obligatorio. Se conserva el registro TXT de verificación en DNS.
@@ -90,7 +83,7 @@ Pages utiliza GitHub Actions como única fuente de publicación y `https://reini
 
 Las fichas separan requisitos, primeros pasos, alcance y distribución. `src/lib/project-editorial.server.ts` conserva por proyecto la fecha de revisión, un enlace al README fijado a su commit y la publicación con paquete comprobada (si existe), distinguiendo versiones preliminares. No se consulta GitHub desde el navegador ni se presenta una instantánea como un estado actualizado en tiempo real.
 
-`src/lib/guide-catalog.ts` contiene el índice y metadatos de las guías; `src/lib/guides.server.ts` conserva sus procedimientos y fuentes. El contenido completo se entrega por la ruta correspondiente, sin incorporar todos los artículos a un módulo de JavaScript del cliente. Las nuevas guías aparecen en el sitemap y tienen migas de pan y enlaces por sección.
+`src/lib/guide-catalog.ts` contiene el índice y metadatos de las guías; `src/lib/guides.server.ts` conserva sus procedimientos y fuentes. El contenido completo se entrega por la ruta correspondiente, sin incorporar todos los artículos a un módulo de JavaScript del cliente. Las guías históricas permanecen fuera del sitemap y tienen migas de pan y enlaces por sección.
 
 Para actualizar una ficha: revisar el README y los paquetes de Releases, guardar la referencia del commit consultado, comprobar si la publicación es preliminar y actualizar la fecha solo cuando se revise el contenido. No inferir una descarga disponible a partir de una etiqueta o de un artefacto de CI. Los enlaces de distribución apuntan a la publicación verificada, sin afirmar que sea la última para siempre.
 
@@ -107,4 +100,4 @@ Mediciones antes/después, auditoría de dependencias, compatibilidad de TypeScr
 
 Los cuatro productos principales presentan sus logotipos originales almacenados localmente y enlaces directos a GitHub Releases, código y ficha. Las marcas proceden de `VireoFlux-TV/assets/brand/vireoflux-icon.svg`, `VireoLumaTV-browser/assets/brand/logo.svg`, `VelocityCopy/Logo/VelocityCopy.png` y `disk-duplicator/dotnet/RepartoCopier.WinUI/Assets/AppLogo.png`; no se solicitan imágenes a GitHub desde el navegador.
 
-La portada es un portfolio personal de desarrollo: identidad del autor, áreas técnicas y cuatro proyectos seleccionados. Las guías, sistemas y herramientas permanecen en sus rutas, sin duplicar la biblioteca completa en inicio. Cada proyecto enlaza a su ficha, repositorio y publicaciones.
+La portada es un portfolio personal de desarrollo: identidad del autor, áreas técnicas y cuatro proyectos seleccionados. Las guías, sistemas y herramientas se conservan únicamente como archivo histórico no indexado. Cada proyecto enlaza a su ficha, repositorio y publicaciones.

@@ -1,10 +1,4 @@
-<script lang="ts">
-</script>
-<footer class="container">
-  <div class="footer-top">
-    <a class="brand" href="/" aria-label="ReinierTutoriales, inicio"><img src="/imagenes/logo-192.webp" alt="" width="28" height="28" loading="lazy" decoding="async" fetchpriority="low">ReinierTutoriales</a>
-    <a class="text-link" href="#main">Volver arriba <i class="arrow-icon" data-dir="up" aria-hidden="true"></i></a>
-  </div>
-  <div class="footer-social"><a href="https://x.com/reilaz0" aria-label="X: @reilaz0"><i class="ui-icon" data-icon="x" aria-hidden="true"></i> @reilaz0 <i class="arrow-icon" data-dir="external" aria-hidden="true"></i></a></div>
-  <div class="footer-bottom"><p>© 2026 ReinierTutoriales</p><p>Desarrollo de software independiente.</p></div>
+<footer class="container portfolio-footer">
+  <p>© ReinierTutoriales</p>
+  <a class="text-link" href="#main">Volver arriba <i class="arrow-icon" data-dir="up" aria-hidden="true"></i></a>
 </footer>
