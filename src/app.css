@@ -895,3 +895,6 @@
   .table-scroll table { min-width:0; font-size:.75rem }
   .table-scroll th,.table-scroll td { padding:8px }
 }
+
+.social-identity { display:inline-flex; align-items:center; gap:8px; }
+.footer-social a > svg { vertical-align:middle; margin-inline-end:4px; }

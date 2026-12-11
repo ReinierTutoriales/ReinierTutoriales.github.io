@@ -16,6 +16,7 @@ test('el HTML prerenderizado contiene el catálogo sin ejecutar JavaScript', () 
   }
   for (const p of catalog.projects.filter(p => p.primary)) assert.ok(html.includes(p.name), p.name);
   assert.ok(html.includes('https://x.com/reilaz0'));
+  assert.doesNotMatch(html, /href="https:\/\/(?:www\.)?(?:youtube\.com|twitter\.com|t\.me|discord\.gg)\//i);
   assert.ok(html.includes('href="/aplicaciones/vireoflux-tv/"'));
   assert.ok(html.includes('href="/aplicaciones/velocitycopy/"'));
   assert.equal((html.match(/data-category=/g) || []).length, catalog.projects.filter(p => p.primary).length);
