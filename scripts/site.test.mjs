@@ -84,13 +84,14 @@ test('el bundle publicado se mantiene acotado y sin fuentes externas', async () 
   assert.doesNotMatch(html, /fonts\.googleapis|fonts\.gstatic/);
 });
 
-test('todas las secciones y sistemas tienen HTML propio y aparecen en el sitemap', async () => {
+test('las rutas históricas conservan HTML y quedan fuera del sitemap', async () => {
   const paths = ['sistemas','aplicaciones','herramientas','guias','sistemas/windows','sistemas/macos','sistemas/linux','sistemas/android-tv'];
   const sitemap = await readFile('build/sitemap.xml','utf8');
   for (const path of paths) {
     const page = await readFile(`build/${path}/index.html`,'utf8');
     assert.equal((page.match(/<h1\b/g) || []).length,1,path);
-    assert.ok(!sitemap.includes(`https://reiniertutoriales.com/${path}/`),path);
+    assert.ok(!sitemap.includes(`<loc>https://reiniertutoriales.com/${path}/</loc>`),path);
+    assert.match(page, /<meta name="robots" content="noindex,follow"/,path);
     assert.doesNotMatch(page,/\/threads\/|\/forums\//);
     assert.ok(page.includes('src="/theme.js"'));
   }
@@ -181,11 +182,12 @@ test('SEO completo y único en las cinco páginas del portfolio', async () => {
 });
 
 
-test('navegación activa y destinos internos válidos en todas las páginas públicas', async () => {
+test('cabecera minimalista y destinos internos válidos en todas las páginas públicas', async () => {
   const sitemap = await readFile('build/sitemap.xml','utf8');
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
   for (const url of urls) {
-    const page = await readFile(resolve('build',new URL(url).pathname.slice(1),'index.html'),'utf8');
+    const path = new URL(url).pathname;
+    const page = await readFile(resolve('build',path.slice(1),'index.html'),'utf8');
     assert.ok(page.includes('aria-label="ReinierTutoriales, inicio"'),url);
     assert.doesNotMatch(page, /class="mobile-menu"|class="desktop-nav"/);
     const ids = [...page.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
@@ -204,7 +206,7 @@ test('navegación activa y destinos internos válidos en todas las páginas púb
   }
 });
 
-test('guías, comparación y fichas ofrecen contenido útil sin JavaScript', async () => {
+test('guías históricas y fichas ofrecen contenido útil sin JavaScript', async () => {
   const applications = await readFile('build/aplicaciones/index.html','utf8');
   assert.ok(applications.includes('Proyectos seleccionados'));
   assert.equal((applications.match(/data-category=/g)||[]).length,4);

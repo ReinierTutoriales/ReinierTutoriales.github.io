@@ -29,13 +29,3 @@
     {/each}
   </div>
 </section>
-
-<section class="developer-resources container" id="recursos" aria-labelledby="resources-title">
-  <h2 id="resources-title">Documentación y recursos</h2>
-  <p>Notas técnicas, configuraciones y herramientas de desarrollo.</p>
-  <div class="developer-links">
-    <a class="text-link" href="/guias/">Guías técnicas <i class="arrow-icon" aria-hidden="true"></i></a>
-    <a class="text-link" href="/sistemas/">Sistemas <i class="arrow-icon" aria-hidden="true"></i></a>
-    <a class="text-link" href="/herramientas/">Herramientas <i class="arrow-icon" aria-hidden="true"></i></a>
-  </div>
-</section>
