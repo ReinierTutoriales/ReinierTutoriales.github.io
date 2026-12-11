@@ -5,6 +5,8 @@
   let { data }: { data: PageData } = $props();
 </script>
 <section class="container library-hero"><Breadcrumbs /><p class="eyebrow">Aplicaciones</p><h1>Aplicaciones para Windows y Android TV.</h1><p class="library-lead">Copia archivos, gestiona descargas o navega desde el televisor. Consulta el código y el estado de cada proyecto.</p></section>
+<section class="work-section" aria-label="Catálogo de aplicaciones"><div class="container"><ProjectCatalog /><p class="section-note">Los proyectos experimentales y derivados están identificados. Consulta las fuentes de cada ficha para conocer sus requisitos y publicaciones.</p></div></section>
+
 <section class="container library-body" id="comparar" aria-labelledby="compare-title">
   <h2 id="compare-title">Elige según lo que necesitas hacer</h2>
   <p class="group-note">Para organizar copias y movimientos, consulta VelocityCopy. Para distribuir un mismo origen a varios destinos, consulta RepartoCopier. La tabla compara su propósito, no sus velocidades.</p>
@@ -15,4 +17,3 @@
   </div>
   <p class="group-note">Cada ficha indica requisitos, primeros pasos y fecha de revisión. Un paquete publicado no implica que todas las funciones del código en desarrollo estén incluidas.</p>
 </section>
-<section class="work-section" aria-label="Catálogo de aplicaciones"><div class="container"><ProjectCatalog /><p class="section-note">Los proyectos experimentales y derivados están identificados. Consulta las fuentes de cada ficha para conocer sus requisitos y publicaciones.</p></div></section>

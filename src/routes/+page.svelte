@@ -1,34 +1,43 @@
 <script lang="ts">
   import ProjectCard from '#lib/components/ProjectCard.svelte';
   import { projects } from '#lib/catalog.js';
-  import { siteSections } from '#lib/sections.js';
-  import ResourceList from '#lib/components/ResourceList.svelte';
 </script>
 
+<section class="portfolio-intro container" id="inicio" aria-labelledby="hero-title">
+  <div class="developer-intro">
+    <p class="eyebrow">Desarrollador independiente · Código abierto</p>
+    <h1 id="hero-title">ReinierTutoriales</h1>
+    <p>Desarrollo software para Windows y Android TV, con especial atención al rendimiento, la seguridad y la simplicidad.</p>
+    <div class="developer-links">
+      <a class="text-link" href="https://github.com/ReinierTutoriales"><i class="ui-icon" data-icon="github" aria-hidden="true"></i> GitHub <i class="arrow-icon" data-dir="external" aria-hidden="true"></i></a>
+      <a class="text-link" href="https://x.com/reilaz0"><i class="ui-icon" data-icon="x" aria-hidden="true"></i> @reilaz0 <i class="arrow-icon" data-dir="external" aria-hidden="true"></i></a>
+    </div>
+  </div>
+  <aside class="developer-stack" aria-label="Áreas de desarrollo">
+    <p class="eyebrow">Áreas de desarrollo</p>
+    <p>Software de escritorio · Multimedia · Motores nativos</p>
+    <p class="stack">C++ · C# · Kotlin · Rust</p>
+  </aside>
+</section>
 
-    <section class="hero container" id="inicio" aria-labelledby="hero-title">
-      <h1 id="hero-title">Software para tus dispositivos.<span class="hero-brand">ReinierTutoriales</span></h1>
-      <div class="hero-bottom"><p>Aplicaciones de código abierto para Windows y Android TV. Descubre mis proyectos, sus descargas y documentación.</p><div class="hero-actions"><a class="button primary" href="#proyectos">Explorar proyectos <i class="arrow-icon" data-dir="down" aria-hidden="true"></i></a><a class="button secondary" href="/guias/">Ver guías <i class="arrow-icon" aria-hidden="true"></i></a></div></div>
-      <div class="hero-foot"><span>Desarrollo y documentación</span><span class="platforms"><span>Windows</span><span>Android TV</span><span>macOS</span></span></div>
-    </section>
-    <section class="work-section" id="proyectos" aria-labelledby="projects-title">
-      <div class="container">
-        <div class="section-heading"><div><p class="eyebrow">Proyectos principales</p><h2 id="projects-title">Cuatro proyectos, dos plataformas.</h2></div><p>Reproducción, navegación y transferencias de archivos.</p></div>
-        <div class="project-grid">{#each projects.filter(p => p.primary) as project (project.repo)}<ProjectCard {project} />{/each}</div>
-        <p class="section-note">Las funciones y la disponibilidad dependen de cada proyecto. Consulta su README y sus publicaciones antes de instalar.</p>
-        <a class="text-link" href="/aplicaciones/">Ver todos los proyectos <i class="arrow-icon" aria-hidden="true"></i></a>
-      </div>
-    </section>
-    <section class="guide-teaser container" aria-labelledby="guides-title">
-      <div class="section-heading"><div><p class="eyebrow">Explora la web</p><h2 id="guides-title">Cada recurso, en su lugar.</h2></div><p>Sistemas, aplicaciones y conocimiento técnico, organizados para ir directo a lo que necesitas.</p></div>
-      <div class="guide-group-grid">
-        {#each siteSections as section (section.path)}
-          <a class="guide-group" href={section.path}><span class="eyebrow">{section.label}</span><h3>{section.title}</h3><p>{section.summary}</p><span class="text-link">Ver {section.path === '/guias/' ? 'guías' : section.title.toLowerCase()} <i class="arrow-icon" aria-hidden="true"></i></span></a>
-        {/each}
-      </div>
-    </section>
-    <section class="resources-section container" id="recursos" aria-labelledby="resources-title">
-      <div class="resource-intro"><p class="eyebrow">Biblioteca técnica</p><h2 id="resources-title">Conocer el sistema.<br>Documentar el camino.</h2><p>Las guías y configuraciones de macOS siguen aquí: OpenCore, conectividad y compatibilidad de hardware.</p><p class="small-note">Cada configuración tiene requisitos propios. Los forks se identifican y conservan su proyecto de origen.</p></div>
-      <ResourceList />
-    </section>
-    <section class="community-section container" id="contacto" aria-labelledby="community-title"><div><p class="eyebrow">Comunidad</p><h2 id="community-title">Código y novedades.</h2><p>Consulta el código en GitHub y sigue las novedades de desarrollo en X.</p></div><div class="community-links"><a href="https://github.com/ReinierTutoriales"><span><span class="social-identity"><i class="ui-icon" data-icon="github" aria-hidden="true"></i> GitHub</span><small>Código, cambios e incidencias</small></span><i class="arrow-icon" data-dir="external" aria-hidden="true"></i></a><a href="https://x.com/reilaz0"><span><span class="social-identity"><i class="ui-icon" data-icon="x" aria-hidden="true"></i> @reilaz0</span><small>Novedades de desarrollo</small></span><i class="arrow-icon" data-dir="external" aria-hidden="true"></i></a></div></section>
+<section class="portfolio-products container" id="proyectos" aria-labelledby="projects-title">
+  <div class="section-heading">
+    <div><p class="eyebrow">Trabajo seleccionado</p><h2 id="projects-title">Proyectos</h2></div>
+    <a class="text-link" href="/aplicaciones/">Todos los proyectos <i class="arrow-icon" aria-hidden="true"></i></a>
+  </div>
+  <div class="project-grid">
+    {#each projects.filter(p => p.primary) as project (project.repo)}
+      <ProjectCard {project} />
+    {/each}
+  </div>
+</section>
+
+<section class="developer-resources container" id="recursos" aria-labelledby="resources-title">
+  <h2 id="resources-title">Documentación y recursos</h2>
+  <p>Notas técnicas, configuraciones y herramientas de desarrollo.</p>
+  <div class="developer-links">
+    <a class="text-link" href="/guias/">Guías técnicas <i class="arrow-icon" aria-hidden="true"></i></a>
+    <a class="text-link" href="/sistemas/">Sistemas <i class="arrow-icon" aria-hidden="true"></i></a>
+    <a class="text-link" href="/herramientas/">Herramientas <i class="arrow-icon" aria-hidden="true"></i></a>
+  </div>
+</section>

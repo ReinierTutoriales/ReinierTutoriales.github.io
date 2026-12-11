@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-10-16",
+  "reviewedAt": "2026-12-10",
   "projects": [
     {
       "name": "VireoFlux TV",
@@ -8,9 +8,10 @@
       "platform": "Android TV / Google TV",
       "stack": "Cobalt · FluxShield",
       "kind": "Proyecto propio",
-      "summary": "Cliente independiente de YouTube para el televisor, con controles de reproducción y filtrado de contenido.",
-      "detail": "Velocidad, cola de reproducción, subtítulos y funciones opcionales FluxSkip y ClearView.",
-      "primary": true
+      "summary": "Cliente independiente de YouTube para Android TV y Google TV.",
+      "detail": "FluxShield, velocidad de reproducción, cola y subtítulos.",
+      "primary": true,
+      "logo": "/brand/vireoflux.svg"
     },
     {
       "name": "VelocityCopy",
@@ -19,9 +20,10 @@
       "platform": "Windows 11",
       "stack": "C++20 · WinUI 3",
       "kind": "Proyecto propio",
-      "summary": "Copia y mueve archivos con control de la cola, progreso detallado y recuperación del trabajo pendiente.",
-      "detail": "Pausa, reanudación y gestión de conflictos en una interfaz integrada con Windows.",
-      "primary": true
+      "summary": "Copia y mueve archivos en Windows 11.",
+      "detail": "Cola de transferencias, pausa, reanudación y gestión de conflictos.",
+      "primary": true,
+      "logo": "/brand/velocitycopy.png"
     },
     {
       "name": "VireoLumaTV",
@@ -30,9 +32,10 @@
       "platform": "Android TV",
       "stack": "Kotlin · WebView · Rust",
       "kind": "Derivado de TV Bro",
-      "summary": "Navegador web para Android TV con mando, pestañas, favoritos y filtrado integrado.",
-      "detail": "WebView, puntero virtual, descargas y navegación privada según la versión de Android.",
-      "primary": true
+      "summary": "Navegador web diseñado para el mando del televisor.",
+      "detail": "Filtrado integrado, pestañas, favoritos, puntero virtual y descargas.",
+      "primary": true,
+      "logo": "/brand/vireoluma.svg"
     },
     {
       "name": "RepartoCopier",
@@ -41,9 +44,10 @@
       "platform": "Windows",
       "stack": "C# · .NET 11 · WinUI 3",
       "kind": "Proyecto propio",
-      "summary": "Un origen, varios destinos. Copia archivos y carpetas simultáneamente con recuperación y verificación opcional.",
-      "detail": "El producto actual de disk-duplicator se centra en copia de archivos mediante FAN-OUT.",
-      "primary": true
+      "summary": "Copia simultánea de un origen a múltiples destinos.",
+      "detail": "Motor FAN-OUT, recuperación y verificación CRC32C opcional.",
+      "primary": true,
+      "logo": "/brand/repartocopier.png"
     },
     {
       "name": "NF DNS VPN",
@@ -54,7 +58,8 @@
       "kind": "Proyecto propio",
       "summary": "Filtrado de anuncios y rastreadores mediante una VPN local, con DNS cifrado y controles por aplicación.",
       "detail": "En desarrollo. La medición de rendimiento en TV sigue pendiente según el README.",
-      "primary": false
+      "primary": false,
+      "logo": ""
     },
     {
       "name": "W11DownloaderPro",
@@ -65,7 +70,8 @@
       "kind": "Proyecto propio",
       "summary": "Motor de descargas con segmentación por rangos, reanudación y comprobación SHA-256.",
       "detail": "Herramienta en desarrollo. Consulta el repositorio para conocer su estado y uso.",
-      "primary": false
+      "primary": false,
+      "logo": ""
     },
     {
       "name": "ColorFix",
@@ -76,7 +82,8 @@
       "kind": "Experimental",
       "summary": "Exploración de compatibilidad del modo oscuro en aplicaciones clásicas de Windows.",
       "detail": "Prototipo experimental centrado en colores del sistema y GDI clásico.",
-      "primary": false
+      "primary": false,
+      "logo": ""
     }
   ],
   "resources": [

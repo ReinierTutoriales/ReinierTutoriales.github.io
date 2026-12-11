@@ -104,3 +104,7 @@ El SEO se prepara durante el build desde `+layout.server.ts`: solo los metadatos
 `npm run size` informa del HTML, CSS y JS precargado de cada página. Las pruebas mantienen un límite de 112 KiB de JS precargado por ruta, además del presupuesto global del bundle. La limpieza previa elimina únicamente la salida generada del compilador.
 
 Mediciones antes/después, auditoría de dependencias, compatibilidad de TypeScript y límites de validación: [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
+
+Los cuatro productos principales presentan sus logotipos originales almacenados localmente y enlaces directos a GitHub Releases, código y ficha. Las marcas proceden de `VireoFlux-TV/assets/brand/vireoflux-icon.svg`, `VireoLumaTV-browser/assets/brand/logo.svg`, `VelocityCopy/Logo/VelocityCopy.png` y `disk-duplicator/dotnet/RepartoCopier.WinUI/Assets/AppLogo.png`; no se solicitan imágenes a GitHub desde el navegador.
+
+La portada es un portfolio personal de desarrollo: identidad del autor, áreas técnicas y cuatro proyectos seleccionados. Las guías, sistemas y herramientas permanecen en sus rutas, sin duplicar la biblioteca completa en inicio. Cada proyecto enlaza a su ficha, repositorio y publicaciones.
