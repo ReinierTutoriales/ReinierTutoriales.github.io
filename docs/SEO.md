@@ -2,7 +2,7 @@
 
 ## Cambios
 
-- Diecisiete rutas públicas prerenderizadas: portada, cuatro secciones, cuatro sistemas, seis fichas de aplicaciones y dos guías propias.
+- Dieciocho rutas públicas prerenderizadas: portada, cuatro secciones, cuatro sistemas, siete fichas de aplicaciones y dos guías propias.
 - Título y descripción específicos para cada URL, con una sola canónica absoluta. La identidad se centraliza en `src/lib/seo.server.ts`.
 - Open Graph y Twitter coherentes con cada página, imagen y favicon locales. Los iconos usan rutas absolutas para funcionar desde las páginas interiores.
 - JSON-LD WebSite, Person y WebPage; BreadcrumbList para páginas interiores, reflejado en las migas de pan visibles.
@@ -13,7 +13,7 @@
 
 ## Validación
 
-Svelte-check, build estático y 30 pruebas: diecinueve de salida estática/service worker y once en Vitest. Se comprueban las diecisiete canónicas, títulos y descripciones únicos, JSON-LD válido y correspondencia con las rutas, migas de pan, ausencia de noindex en páginas públicas y conservación de temas y filtros. La serialización JSON-LD escapa `<` y conserva el texto al decodificar; los scripts ejecutables siguen sujetos a hashes CSP.
+Svelte-check, build estático y 30 pruebas: diecinueve de salida estática/service worker y once en Vitest. Se comprueban las dieciocho canónicas, títulos y descripciones únicos, JSON-LD válido y correspondencia con las rutas, migas de pan, ausencia de noindex en páginas públicas y conservación de temas y filtros. La serialización JSON-LD escapa `<` y conserva el texto al decodificar; los scripts ejecutables siguen sujetos a hashes CSP.
 
 Estas comprobaciones no equivalen a una validación externa de Rich Results Test ni a la inspección de URLs de Search Console. No se ha medido Lighthouse, Core Web Vitals, posiciones ni tráfico orgánico. No se añaden ratings, reseñas, ofertas, FAQ o acciones de búsqueda que el sitio no ofrezca.
 

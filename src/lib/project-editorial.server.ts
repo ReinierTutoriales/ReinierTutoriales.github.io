@@ -3,28 +3,23 @@ export type Editorial = { task: string; status: string; requirements: string[]; 
 export const projectEditorial: Record<ProjectRepo, Editorial> = {
   "VelocityCopy": {
     "task": "Copiar o mover archivos y gestionar la cola.",
-    "status": "Con instaladores publicados",
+    "status": "Consulta publicaciones; paquetes recientes en borrador",
     "requirements": [
       "Windows 11.",
-      "Instalador x64 o ARM64 según el procesador."
+      "x64 o ARM64 según el equipo."
     ],
     "start": [
-      "Consulta la publicación y elige la arquitectura de tu equipo.",
-      "Instala y abre VelocityCopy. Empieza con una copia pequeña para comprobar origen, destino y conflictos.",
-      "Consulta el progreso y la cola; usa pausa o reanudación cuando lo necesites."
+      "Consulta las publicaciones públicas del proyecto.",
+      "Si hay un instalador disponible, comprueba su procedencia; el README indica que se distribuye sin firma digital."
     ],
-    "reviewedAt": "2026-10-16",
+    "reviewedAt": "2026-12-10",
     "sources": [
       {
         "label": "README revisado",
-        "url": "https://github.com/ReinierTutoriales/VelocityCopy/blob/38def1c3b682ba5117952aa7ce14d6a1025d9bb6/README.md"
+        "url": "https://github.com/ReinierTutoriales/VelocityCopy/blob/bd729dfb8e5639aef033d09c68f3d629940dbd2d/README.md"
       }
     ],
-    "release": {
-      "url": "https://github.com/ReinierTutoriales/VelocityCopy/releases/tag/v1.3.0",
-      "tag": "v1.3.0",
-      "prerelease": false
-    }
+    "release": null
   },
   "disk-duplicator": {
     "task": "Repartir los mismos archivos a varios destinos.",
@@ -38,16 +33,16 @@ export const projectEditorial: Record<ProjectRepo, Editorial> = {
       "Selecciona el origen y los destinos. Revisa las rutas antes de comenzar.",
       "Decide si necesitas «Verificar contenido al terminar». La comprobación relee los archivos escritos y añade tiempo a la tarea."
     ],
-    "reviewedAt": "2026-10-16",
+    "reviewedAt": "2026-12-10",
     "sources": [
       {
         "label": "README revisado",
-        "url": "https://github.com/ReinierTutoriales/disk-duplicator/blob/a5da5a226a94ee8e0ba44a9bce134a33dd4ceb99/README.md"
+        "url": "https://github.com/ReinierTutoriales/disk-duplicator/blob/e0861b571f066533ded6b6e5da85301412941f9e/README.md"
       }
     ],
     "release": {
-      "url": "https://github.com/ReinierTutoriales/disk-duplicator/releases/tag/v2.2.3",
-      "tag": "v2.2.3",
+      "url": "https://github.com/ReinierTutoriales/disk-duplicator/releases/tag/v2.3.0",
+      "tag": "v2.3.0",
       "prerelease": false
     }
   },
@@ -76,24 +71,23 @@ export const projectEditorial: Record<ProjectRepo, Editorial> = {
     "task": "Navegar por páginas web con el mando del televisor.",
     "status": "Con APK publicado",
     "requirements": [
-      "Android TV con mando y motor WebView disponible.",
-      "Revisa la publicación para comprobar compatibilidad e instrucciones del APK."
+      "Android TV, Google TV o TV box con Android 7.0 o posterior.",
+      "Selecciona arm64-v8a, armeabi-v7a o x86_64 según el dispositivo."
     ],
     "start": [
-      "Consulta el APK y las notas de la publicación antes de instalar.",
-      "Abre el navegador y utiliza la barra de dirección o búsqueda con el mando.",
-      "Prueba la página que necesitas. La compatibilidad de vídeo depende también de WebView, la web y el dispositivo."
+      "Consulta las notas y descarga el APK compatible.",
+      "Instala y abre el navegador con el mando."
     ],
-    "reviewedAt": "2026-10-16",
+    "reviewedAt": "2026-12-10",
     "sources": [
       {
         "label": "README revisado",
-        "url": "https://github.com/ReinierTutoriales/VireoLumaTV-browser/blob/096b603505c19f0ec5c8852fa83fb331652e0c99/README.md"
+        "url": "https://github.com/ReinierTutoriales/VireoLumaTV-browser/blob/bdfa1203249f4cf3e74f35318bca4c7537597759/README.md"
       }
     ],
     "release": {
-      "url": "https://github.com/ReinierTutoriales/VireoLumaTV-browser/releases/tag/v1.1.0",
-      "tag": "v1.1.0",
+      "url": "https://github.com/ReinierTutoriales/VireoLumaTV-browser/releases/tag/v3.1.4",
+      "tag": "v3.1.4",
       "prerelease": false
     }
   },
@@ -143,5 +137,29 @@ export const projectEditorial: Record<ProjectRepo, Editorial> = {
       }
     ],
     "release": null
+  },
+  "VireoFlux-TV": {
+    "task": "Reproducir YouTube con el mando.",
+    "status": "Con APK publicado",
+    "requirements": [
+      "Android TV o Google TV.",
+      "APK ARM de 32 bits (armeabi-v7a)."
+    ],
+    "start": [
+      "Consulta la publicación y sus requisitos.",
+      "Comprueba el SHA-256 y las instrucciones antes de instalar."
+    ],
+    "reviewedAt": "2026-12-10",
+    "sources": [
+      {
+        "label": "README revisado",
+        "url": "https://github.com/ReinierTutoriales/VireoFlux-TV/blob/7374c6dec9a0c40f6644de04ce5f2134dfad56ee/README.md"
+      }
+    ],
+    "release": {
+      "url": "https://github.com/ReinierTutoriales/VireoFlux-TV/releases/tag/v0.1.3",
+      "tag": "v0.1.3",
+      "prerelease": false
+    }
   }
 };

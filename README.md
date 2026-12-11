@@ -52,8 +52,10 @@ No se versionan `build/`, `.svelte-kit/` ni `node_modules/`. El repositorio es u
 
 ## Secciones y apariencia
 
+La portada prioriza VireoFlux TV, VelocityCopy, VireoLumaTV y RepartoCopier. El catálogo completo conserva los demás proyectos; el perfil de X es `@reilaz0`.
+
 - `/sistemas/`: Windows, macOS, Linux y Android TV, con páginas propias para cada plataforma.
-- `/aplicaciones/`: catálogo de seis proyectos con filtros por plataforma y comparación por tarea.
+- `/aplicaciones/`: catálogo de siete proyectos con filtros por plataforma y comparación por tarea.
 - `/herramientas/`: ProperTree, OCAuxiliaryTools y WinDiskWriter, atribuidos a sus autores y enlazados a sus repositorios originales.
 - `/guias/`: guías propias de mapeo USB y descargas reanudables, más documentación de OpenCore, conectividad y hardware.
 
@@ -76,7 +78,7 @@ Análisis editorial de los 23 repositorios públicos: [docs/AUDIT.md](docs/AUDIT
 
 ## SEO y páginas de aplicaciones
 
-Cada aplicación tiene una ficha en `/aplicaciones/<slug>/` con funciones, uso, compatibilidad y alcance. `src/lib/project-details.server.ts` mantiene el contenido y `src/lib/seo.server.ts` centraliza títulos, descripciones, canónicas y las diecisiete rutas públicas del sitemap. Las páginas incluyen Open Graph, Twitter y datos estructurados coherentes con su contenido. Detalles y límites de validación en [docs/SEO.md](docs/SEO.md).
+Cada aplicación tiene una ficha en `/aplicaciones/<slug>/` con funciones, uso, compatibilidad y alcance. `src/lib/project-details.server.ts` mantiene el contenido y `src/lib/seo.server.ts` centraliza títulos, descripciones, canónicas y las dieciocho rutas públicas del sitemap. Las páginas incluyen Open Graph, Twitter y datos estructurados coherentes con su contenido. Detalles y límites de validación en [docs/SEO.md](docs/SEO.md).
 
 
 Pages utiliza GitHub Actions como única fuente de publicación y `https://reiniertutoriales.com` como dominio personalizado con HTTPS obligatorio. Se conserva el registro TXT de verificación en DNS.

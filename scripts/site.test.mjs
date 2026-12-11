@@ -14,9 +14,11 @@ test('el HTML prerenderizado contiene el catálogo sin ejecutar JavaScript', () 
     assert.ok(html.includes(`href="${path}"`), p.repo);
     assert.ok(html.includes(p.name), p.name);
   }
-  for (const p of catalog.projects) assert.ok(html.includes(p.name), p.name);
+  for (const p of catalog.projects.filter(p => p.primary)) assert.ok(html.includes(p.name), p.name);
+  assert.ok(html.includes('https://x.com/reilaz0'));
+  assert.ok(html.includes('href="/aplicaciones/vireoflux-tv/"'));
   assert.ok(html.includes('href="/aplicaciones/velocitycopy/"'));
-  assert.equal((html.match(/data-category=/g) || []).length, catalog.projects.length);
+  assert.equal((html.match(/data-category=/g) || []).length, catalog.projects.filter(p => p.primary).length);
   assert.doesNotMatch(html, /<article[^>]*\bhidden(?:[\s=>])/);
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
   assert.ok(html.includes('lang="es"'));
@@ -25,7 +27,7 @@ test('catálogo sin duplicados, clasificado y con un proyecto principal', () => 
   const repos = [...catalog.projects, ...catalog.resources].map(p => p.repo);
   assert.equal(new Set(repos).size, repos.length);
   assert.ok(repos.every(repo => /^[a-zA-Z0-9_.-]+$/.test(repo)));
-  assert.equal(catalog.projects.filter(p => p.featured).length, 1);
+  assert.deepEqual(catalog.projects.filter(p => p.primary).map(p => p.repo), ['VireoFlux-TV','VelocityCopy','VireoLumaTV-browser','disk-duplicator']);
   assert.ok(catalog.projects.every(p => ['windows','android'].includes(p.category) && p.summary && p.detail));
 });
 test('enlaces internos y activos prerenderizados existen', async () => {
@@ -134,10 +136,10 @@ test('las paletas mantienen contraste de texto de al menos 4.5:1', async () => {
   }
 });
 
-test('SEO completo y único en las 17 páginas indexables', async () => {
+test('SEO completo y único en las 18 páginas indexables', async () => {
   const sitemap = await readFile('build/sitemap.xml','utf8');
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-  assert.equal(urls.length,17);
+  assert.equal(urls.length,18);
   assert.ok(urls.every(url => new URL(url).origin === 'https://reiniertutoriales.com'));
   assert.ok((await readFile('build/robots.txt','utf8')).includes('Sitemap: https://reiniertutoriales.com/sitemap.xml'));
   assert.doesNotMatch(sitemap, /reiniertutoriales\.github\.io/i);
@@ -206,8 +208,8 @@ test('navegación activa y destinos internos válidos en todas las páginas púb
 test('guías, comparación y fichas ofrecen contenido útil sin JavaScript', async () => {
   const applications = await readFile('build/aplicaciones/index.html','utf8');
   assert.ok(applications.includes('Comparación de aplicaciones'));
-  assert.equal((applications.match(/scope="row"/g)||[]).length,6);
-  for (const slug of ['velocitycopy','repartocopier','nf-dns-vpn','vireolumatv','w11downloaderpro','colorfix']) {
+  assert.equal((applications.match(/scope="row"/g)||[]).length,7);
+  for (const slug of ['vireoflux-tv','velocitycopy','repartocopier','nf-dns-vpn','vireolumatv','w11downloaderpro','colorfix']) {
     const page = await readFile(`build/aplicaciones/${slug}/index.html`,'utf8');
     for (const text of ['Requisitos','Cómo empezar','Compatibilidad y alcance','Descargas y documentación','README revisado']) assert.ok(page.includes(text),`${slug}: ${text}`);
     assert.match(page, /<time datetime="\d{4}-\d{2}-\d{2}"/);
@@ -224,7 +226,7 @@ test('cada página limita el JavaScript inicial a 112 KiB', async () => {
   const { promisify } = await import('node:util');
   const { stdout } = await promisify(execFile)(process.execPath,['scripts/asset-sizes.mjs']);
   const report = JSON.parse(stdout);
-  assert.equal(report.pages.length,17);
+  assert.equal(report.pages.length,18);
   for (const page of report.pages) {
     assert.ok(page.preloaded_js_bytes > 0,page.path);
     assert.ok(page.preloaded_js_bytes <= 112*1024,`${page.path}: ${page.preloaded_js_bytes} bytes de JS inicial`);

@@ -7,9 +7,9 @@ export type Crumb = { name: string; path: string };
 export type SeoPage = { path: string; title: string; description: string; label: string; parent?: Crumb; modifiedAt?: string };
 const systemTitles: Record<string, string> = { windows:'Windows: copia de archivos y descargas', macos:'macOS: OpenCore, Wi-Fi y USB', linux:'Herramientas de configuración para Linux', 'android-tv':'Aplicaciones para Android TV y Google TV' };
 export const publicPages: SeoPage[] = [
-  { path:'/', label:'Inicio', title:'Apps y guías: Windows, macOS y Android TV | ReinierTutoriales', description:'Aplicaciones para copiar archivos, descargar y navegar en Windows y Android TV. Guías de macOS, OpenCore y herramientas de sistema de ReinierTutoriales.' },
+  { path:'/', label:'Inicio', title:'Software para Windows y Android TV | ReinierTutoriales', description:'Proyectos de ReinierTutoriales: VireoFlux TV, VelocityCopy, VireoLumaTV y RepartoCopier. Aplicaciones para Windows y Android TV, descargas y guías.' },
   { path:'/sistemas/', label:'Sistemas', title:'Windows, macOS, Linux y Android TV | ReinierTutoriales', description:'Encuentra aplicaciones, herramientas y documentación por sistema: Windows, macOS, Linux y Android TV. Consulta requisitos y proyectos originales.' },
-  { path:'/aplicaciones/', label:'Aplicaciones', title:'Aplicaciones para Windows y Android TV | ReinierTutoriales', description:'Explora VelocityCopy, RepartoCopier, NF DNS VPN, VireoLumaTV, W11DownloaderPro y ColorFix: funciones, plataformas, estado y código de cada proyecto.' },
+  { path:'/aplicaciones/', label:'Aplicaciones', title:'Aplicaciones para Windows y Android TV | ReinierTutoriales', description:'Explora VireoFlux TV, VelocityCopy, RepartoCopier, NF DNS VPN, VireoLumaTV, W11DownloaderPro y ColorFix: funciones, plataformas, estado y código de cada proyecto.' },
   { path:'/herramientas/', label:'Herramientas', title:'Herramientas para OpenCore, plist y USB | ReinierTutoriales', description:'Conoce ProperTree, OCAuxiliaryTools y WinDiskWriter: para qué sirven, qué sistemas admiten y dónde consultar sus requisitos en los proyectos oficiales.' },
   { path:'/guias/', label:'Guías', title:'Guías de Windows, macOS y OpenCore | ReinierTutoriales', description:'Sigue guías de descargas reanudables en Windows y mapeo USB para macOS. Consulta requisitos, pasos, solución de problemas y documentación de OpenCore.' },
   ...guides.map(guide => ({path:guidePath(guide.slug), label:guide.label, title:`${guide.seoTitle} | ReinierTutoriales`, description:guide.description,modifiedAt:guide.modifiedAt,parent:{name:'Guías',path:'/guias/'}})),
@@ -28,7 +28,7 @@ export function structuredData(path: string) {
   const page = pageMetadata(path);
   const graph: Record<string,unknown>[] = [
     {'@type':'WebSite','@id':SITE_ORIGIN+'/#website',url:SITE_ORIGIN+'/',name:SITE_NAME,inLanguage:'es',publisher:{'@id':SITE_ORIGIN+'/#author'}},
-    {'@type':'Person','@id':SITE_ORIGIN+'/#author',name:SITE_NAME,url:SITE_ORIGIN+'/',sameAs:['https://github.com/ReinierTutoriales','https://youtube.com/c/ReinierTutoriales']},
+    {'@type':'Person','@id':SITE_ORIGIN+'/#author',name:SITE_NAME,url:SITE_ORIGIN+'/',sameAs:['https://github.com/ReinierTutoriales','https://youtube.com/c/ReinierTutoriales','https://x.com/reilaz0']},
     {'@type':'WebPage','@id':page.canonical+'#webpage',url:page.canonical,name:page.title,description:page.description,inLanguage:'es',isPartOf:{'@id':SITE_ORIGIN+'/#website'}}
   ];
   const guide = guides.find(guide => guidePath(guide.slug) === path);
