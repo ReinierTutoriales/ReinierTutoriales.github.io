@@ -1,5 +1,6 @@
 <script lang="ts">
-  import ProjectCatalog from '#lib/components/ProjectCatalog.svelte';
+  import ProjectCard from '#lib/components/ProjectCard.svelte';
+  import { projects } from '#lib/catalog.js';
   import { siteSections } from '#lib/sections.js';
   import ResourceList from '#lib/components/ResourceList.svelte';
 </script>
@@ -13,7 +14,7 @@
     <section class="work-section" id="proyectos" aria-labelledby="projects-title">
       <div class="container">
         <div class="section-heading"><div><p class="eyebrow">Proyectos principales</p><h2 id="projects-title">Cuatro proyectos, dos plataformas.</h2></div><p>Reproducción, navegación y transferencias de archivos.</p></div>
-        <ProjectCatalog primaryOnly />
+        <div class="project-grid">{#each projects.filter(p => p.primary) as project (project.repo)}<ProjectCard {project} />{/each}</div>
         <p class="section-note">Las funciones y la disponibilidad dependen de cada proyecto. Consulta su README y sus publicaciones antes de instalar.</p>
         <a class="text-link" href="/aplicaciones/">Ver todos los proyectos <i class="arrow-icon" aria-hidden="true"></i></a>
       </div>
@@ -30,9 +31,4 @@
       <div class="resource-intro"><p class="eyebrow">Biblioteca técnica</p><h2 id="resources-title">Conocer el sistema.<br>Documentar el camino.</h2><p>Las guías y configuraciones de macOS siguen aquí: OpenCore, conectividad y compatibilidad de hardware.</p><p class="small-note">Cada configuración tiene requisitos propios. Los forks se identifican y conservan su proyecto de origen.</p></div>
       <ResourceList />
     </section>
-    <section class="approach-section" id="enfoque" aria-labelledby="approach-title">
-      <div class="container"><p class="eyebrow">Enfoque</p><div class="approach-heading"><h2 id="approach-title">Claridad en la interfaz.<br>Control en el sistema.</h2><p>Herramientas que resuelven tareas concretas, con su funcionamiento y sus límites documentados.</p></div>
-        <div class="principles" id="areas"><article><span class="principle-number">01</span><h3>Utilidad concreta</h3><p>Copiar archivos, gestionar descargas o navegar desde el televisor. Cada proyecto parte de una tarea reconocible.</p></article><article><span class="principle-number">02</span><h3>Atención a los recursos</h3><p>Interfaces nativas, WebView y motores de sistema elegidos según el dispositivo y el trabajo que deben realizar.</p></article><article><span class="principle-number">03</span><h3>Trabajo verificable</h3><p>Repositorios públicos para consultar el código, los cambios, las instrucciones y las limitaciones conocidas.</p></article></div>
-      </div>
-    </section>
-    <section class="community-section container" id="contacto" aria-labelledby="community-title"><div><p class="eyebrow">Comunidad</p><h2 id="community-title">Código y novedades.</h2><p>Consulta el código en GitHub y sigue las novedades de desarrollo en X.</p></div><div class="community-links"><a href="https://github.com/ReinierTutoriales"><span>GitHub<small>Código, cambios e incidencias</small></span><i class="arrow-icon" data-dir="external" aria-hidden="true"></i></a><a href="https://x.com/reilaz0"><span><span class="social-identity"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-7.4L5.5 22H2.3l7.2-8.3L1.8 2h6.5l4.4 6.7L18.9 2ZM17.8 20h1.7L7.3 4H5.5l12.3 16Z"/></svg> @reilaz0</span><small>Novedades de desarrollo</small></span><i class="arrow-icon" data-dir="external" aria-hidden="true"></i></a></div></section>
+    <section class="community-section container" id="contacto" aria-labelledby="community-title"><div><p class="eyebrow">Comunidad</p><h2 id="community-title">Código y novedades.</h2><p>Consulta el código en GitHub y sigue las novedades de desarrollo en X.</p></div><div class="community-links"><a href="https://github.com/ReinierTutoriales"><span><span class="social-identity"><i class="ui-icon" data-icon="github" aria-hidden="true"></i> GitHub</span><small>Código, cambios e incidencias</small></span><i class="arrow-icon" data-dir="external" aria-hidden="true"></i></a><a href="https://x.com/reilaz0"><span><span class="social-identity"><i class="ui-icon" data-icon="x" aria-hidden="true"></i> @reilaz0</span><small>Novedades de desarrollo</small></span><i class="arrow-icon" data-dir="external" aria-hidden="true"></i></a></div></section>
