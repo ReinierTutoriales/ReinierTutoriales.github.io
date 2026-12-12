@@ -1,6 +1,6 @@
 'use strict';
 
-const VERSION = 'rt-v6';
+const VERSION = 'rt-v7';
 const SHELL_CACHE = `${VERSION}-shell`;
 const ASSET_CACHE = `${VERSION}-assets`;
 const OWN_CACHE = /^rt-v\d+-(?:shell|assets)$/;
