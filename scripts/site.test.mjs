@@ -22,10 +22,10 @@ test('el HTML prerenderizado contiene el catálogo sin ejecutar JavaScript', asy
     assert.ok(html.includes('href="https://github.com/ReinierTutoriales/'+p.repo+'"'),p.repo);
     await access('build'+p.logo);
     if (p.repo === 'VireoLumaTV-browser') {
-      assert.equal(p.logo, '/brand/vireoluma.png');
+      assert.equal(p.logo, '/brand/vireoluma-wordmark.png');
       const png = await readFile('build'+p.logo);
-      assert.equal(png.readUInt32BE(16), 96);
-      assert.equal(png.readUInt32BE(20), 96);
+      assert.equal(png.readUInt32BE(16), 1024);
+      assert.equal(png.readUInt32BE(20), 441);
     }
   }
   assert.ok(html.includes('https://x.com/reilaz0'));
