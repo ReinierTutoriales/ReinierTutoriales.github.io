@@ -98,6 +98,6 @@ El SEO se prepara durante el build desde `+layout.server.ts`: solo los metadatos
 
 Mediciones antes/después, auditoría de dependencias, compatibilidad de TypeScript y límites de validación: [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
-Los cuatro productos principales presentan sus logotipos originales almacenados localmente y enlaces directos a GitHub Releases, código y ficha. Las marcas proceden de `VireoFlux-TV/assets/brand/vireoflux-icon.svg`, `VireoLumaTV-browser/assets/brand/logo.svg`, `VelocityCopy/Logo/VelocityCopy.png` y `disk-duplicator/dotnet/RepartoCopier.WinUI/Assets/AppLogo.png`; no se solicitan imágenes a GitHub desde el navegador.
+Los cuatro productos principales presentan sus logotipos originales almacenados localmente y enlaces directos a GitHub Releases, código y ficha. Las marcas proceden de `VireoFlux-TV/assets/brand/vireoflux-icon.svg`, `VireoLumaTV-browser/app/src/main/res/drawable-xxxhdpi/brand_symbol.png`, `VelocityCopy/Logo/VelocityCopy.png` y `disk-duplicator/dotnet/RepartoCopier.WinUI/Assets/AppLogo.png`; no se solicitan imágenes a GitHub desde el navegador. El símbolo de VireoLumaTV (96 × 96 px) se conserva sin modificar, a partir del commit `ea9f6a80c7c63e4f238fef7ecb6f1d1f73cddfd0`; sustituye al SVG retirado por el proyecto original.
 
 La portada es un portfolio personal de desarrollo: identidad del autor, áreas técnicas y cuatro proyectos seleccionados. Las guías, sistemas y herramientas se conservan únicamente como archivo histórico no indexado. Cada proyecto enlaza a su ficha, repositorio y publicaciones.
