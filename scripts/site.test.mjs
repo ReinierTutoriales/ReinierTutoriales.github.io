@@ -290,13 +290,15 @@ test('la portada presenta un proyecto destacado y enlaza las mismas publicacione
   }
 });
 
-test('el apoyo voluntario es visible en la portada y no carga recursos de PayPal', () => {
+test('el apoyo voluntario usa un icono local y no carga recursos de PayPal', async () => {
+  await access('build/icons/paypal.svg');
   const paypal = 'https://www.paypal.com/paypalme/ReinierTutoriales';
-  assert.match(html, /href="#apoyar"[^>]*>Apoyar mi trabajo/);
+  assert.match(html, /href="#apoyar"[^>]*><img[^>]+src="\/icons\/paypal\.svg"[^>]*> Apoyar mi trabajo/);
   const section = html.match(/<section[^>]+id="apoyar"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.ok(section);
   assert.ok(section.includes('aporte voluntario'));
   assert.ok(section.includes(`href="${paypal}"`));
+  assert.match(section, /<img[^>]+src="\/icons\/paypal\.svg"[^>]+alt=""/);
   assert.ok(section.includes('referrerpolicy="no-referrer"'));
   assert.doesNotMatch(section, /<(?:form|iframe|script)\b/i);
   assert.doesNotMatch(html, /<(?:img|script|iframe|link)\b[^>]*(?:src|href)="https:\/\/(?:[^/"]+\.)?paypal\.(?:com|me)/i);
