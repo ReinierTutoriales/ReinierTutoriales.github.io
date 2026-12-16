@@ -5,7 +5,7 @@ const SHELL_CACHE = `${VERSION}-shell`;
 const ASSET_CACHE = `${VERSION}-assets`;
 const OWN_CACHE = /^rt-v\d+-(?:shell|assets)$/;
 const NAVIGATIONS = ['/'];
-const MUTABLE_PREFIXES = ['/_app/', '/imagenes/', '/icons/', '/brand/'];
+const MUTABLE_PREFIXES = ['/_app/', '/imagenes/', '/icons/', '/brand/', '/media/'];
 const MUTABLE_FILES = new Set(['/theme.js', '/favicon.png', '/manifest.webmanifest']);
 
 self.addEventListener('install', (event) => {
@@ -74,7 +74,7 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin || request.headers.has('range')) return;
+  if (url.origin !== self.location.origin || url.search || request.headers.has('range')) return;
 
   if (request.mode === 'navigate') {
     event.respondWith(networkFirst(request, SHELL_CACHE));

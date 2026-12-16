@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-10",
+  "reviewedAt": "2026-12-15",
   "projects": [
     {
       "name": "VireoFlux TV",
@@ -8,10 +8,12 @@
       "platform": "Android TV / Google TV",
       "stack": "Cobalt · FluxShield",
       "kind": "Proyecto propio",
-      "summary": "Cliente independiente de YouTube para Android TV y Google TV.",
-      "detail": "FluxShield, velocidad de reproducción, cola y subtítulos.",
+      "summary": "Reproduce YouTube con el mando en Android TV y Google TV.",
+      "detail": "Cliente independiente sobre Cobalt, con filtrado FluxShield, cola, velocidad de reproducción y ajustes de subtítulos.",
       "primary": true,
-      "logo": "/brand/vireoflux-wordmark.webp"
+      "logo": "/brand/vireoflux-wordmark.webp",
+      "logoWidth": 1280,
+      "logoHeight": 547
     },
     {
       "name": "VelocityCopy",
@@ -20,10 +22,12 @@
       "platform": "Windows 11",
       "stack": "C++20 · WinUI 3",
       "kind": "Proyecto propio",
-      "summary": "Copia y mueve archivos en Windows 11.",
-      "detail": "Cola de transferencias, pausa, reanudación y gestión de conflictos.",
+      "summary": "Copia y mueve archivos en Windows 11 sin perder de vista la cola.",
+      "detail": "Pausa o reanuda transferencias, resuelve conflictos y recupera tareas tras un cierre.",
       "primary": true,
-      "logo": "/brand/velocitycopy.png"
+      "logo": "/brand/velocitycopy.webp",
+      "logoWidth": 160,
+      "logoHeight": 160
     },
     {
       "name": "VireoLumaTV",
@@ -32,10 +36,12 @@
       "platform": "Android TV",
       "stack": "Kotlin · WebView · Rust",
       "kind": "Derivado de TV Bro",
-      "summary": "Navegador web diseñado para el mando del televisor.",
-      "detail": "Filtrado integrado, pestañas, favoritos, puntero virtual y descargas.",
+      "summary": "Navega desde el televisor sin depender de un ratón.",
+      "detail": "Puntero virtual para el mando, pestañas, favoritos, descargas y filtrado integrado. Derivado de TV Bro.",
       "primary": true,
-      "logo": "/brand/vireoluma-wordmark.png"
+      "logo": "/brand/vireoluma-wordmark.webp",
+      "logoWidth": 1024,
+      "logoHeight": 441
     },
     {
       "name": "RepartoCopier",
@@ -44,10 +50,12 @@
       "platform": "Windows",
       "stack": "C# · .NET 11 · WinUI 3",
       "kind": "Proyecto propio",
-      "summary": "Copia simultánea de un origen a múltiples destinos.",
-      "detail": "Motor FAN-OUT, recuperación y verificación CRC32C opcional.",
+      "summary": "Distribuye una carpeta a varias unidades con una sola tarea.",
+      "detail": "Cada destino muestra su progreso y puede terminar por separado. La verificación final CRC32C es opcional.",
       "primary": true,
-      "logo": "/brand/repartocopier.png"
+      "logo": "/brand/repartocopier.png",
+      "logoWidth": 256,
+      "logoHeight": 256
     },
     {
       "name": "NF DNS VPN",
@@ -59,7 +67,9 @@
       "summary": "Filtrado de anuncios y rastreadores mediante una VPN local, con DNS cifrado y controles por aplicación.",
       "detail": "En desarrollo. La medición de rendimiento en TV sigue pendiente según el README.",
       "primary": false,
-      "logo": ""
+      "logo": "",
+      "logoWidth": 0,
+      "logoHeight": 0
     },
     {
       "name": "W11DownloaderPro",
@@ -71,7 +81,9 @@
       "summary": "Motor de descargas con segmentación por rangos, reanudación y comprobación SHA-256.",
       "detail": "Herramienta en desarrollo. Consulta el repositorio para conocer su estado y uso.",
       "primary": false,
-      "logo": ""
+      "logo": "",
+      "logoWidth": 0,
+      "logoHeight": 0
     },
     {
       "name": "ColorFix",
@@ -83,7 +95,9 @@
       "summary": "Exploración de compatibilidad del modo oscuro en aplicaciones clásicas de Windows.",
       "detail": "Prototipo experimental centrado en colores del sistema y GDI clásico.",
       "primary": false,
-      "logo": ""
+      "logo": "",
+      "logoWidth": 0,
+      "logoHeight": 0
     }
   ],
   "resources": [

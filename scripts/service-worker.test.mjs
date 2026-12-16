@@ -39,7 +39,10 @@ function setupWorker(fetch) {
 
   const dispatch = (name, event) => new Promise((resolve, reject) => {
     const complete = (value) => Promise.resolve(value).then(resolve, reject);
-    listeners.get(name)({ ...event, respondWith: complete, waitUntil: complete });
+    let intercepted = false;
+    const handle = (value) => { intercepted = true; complete(value); };
+    listeners.get(name)({ ...event, respondWith: handle, waitUntil: handle });
+    if (!intercepted) resolve(undefined);
   });
   return {
     caches,
@@ -109,4 +112,14 @@ test('una ruta desconocida sin conexión no se confunde con la portada', async (
   assert.equal((await worker.request('/', 'navigate')).status, 200);
   offline = true;
   assert.equal((await worker.request('/guias/no-cache/', 'navigate')).status, 503);
+});
+
+
+test('el worker no intercepta ni guarda URLs con parámetros', async () => {
+  let requests = 0;
+  const worker = setupWorker(async () => { requests++; return new Response('unused'); });
+  assert.equal(await worker.request('/?utm_source=ejemplo', 'navigate'), undefined);
+  assert.equal(await worker.request('/brand/velocitycopy.webp?variant=2'), undefined);
+  assert.equal(requests, 0);
+  assert.deepEqual(await worker.caches.keys(), []);
 });
