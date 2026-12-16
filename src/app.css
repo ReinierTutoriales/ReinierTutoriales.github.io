@@ -735,6 +735,7 @@
 
 .platform-identity { display:inline-flex; align-items:center; gap:8px; }
 .ui-icon { display:inline-block; width:18px; height:18px; flex:none; background:currentColor; mask:var(--icon) center/contain no-repeat; }
+.paypal-mark { display:inline-block; flex:none; padding:1px; background:#fff; border-radius:4px; }
 .ui-icon[data-icon="x"] { --icon:url('/icons/x.svg'); }
 .ui-icon[data-icon="github"] { --icon:url('/icons/github.svg'); }
 .ui-icon[data-icon="windows"] { --icon:url('/icons/windows.svg'); }
