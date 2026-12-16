@@ -10,7 +10,8 @@ test('JSON-LD conserva el texto y no permite cerrar el bloque script', () => {
 test('cada URL pública tiene una sola identidad canónica y rechaza rutas desconocidas', () => {
   expect(new Set(publicPages.map(p => p.path)).size).toBe(publicPages.length);
   expect(() => pageMetadata('/ruta-inventada/')).toThrow();
-  expect(pageMetadata('/aplicaciones/velocitycopy/').crumbs.map(c => c.name)).toEqual(['Inicio','Aplicaciones','VelocityCopy']);
+  expect(pageMetadata('/aplicaciones/velocitycopy/').crumbs.map(c => c.name)).toEqual(['Inicio','VelocityCopy']);
+  expect(pageMetadata('/aplicaciones/w11downloaderpro/').crumbs[1]?.path).toBe('/aplicaciones/');
 });
 
 test('solo las guías tienen Article, fechas editoriales y autor coherente', () => {

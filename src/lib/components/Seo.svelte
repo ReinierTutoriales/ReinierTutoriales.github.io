@@ -15,14 +15,15 @@
   <meta property="og:title" content={metadata.title}>
   <meta property="og:description" content={metadata.description}>
   <meta property="og:url" content={metadata.canonical}>
-  <meta property="og:image" content={`${SITE_ORIGIN}/imagenes/og-logo.png`}>
-  <meta property="og:image:width" content="512">
-  <meta property="og:image:height" content="512">
-  <meta property="og:image:alt" content="Logo de ReinierTutoriales">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content={`${SITE_ORIGIN}${metadata.socialImage.path}`}>
+  <meta property="og:image:width" content={String(metadata.socialImage.width)}>
+  <meta property="og:image:height" content={String(metadata.socialImage.height)}>
+  <meta property="og:image:alt" content={metadata.socialImage.alt}>
+  <meta name="twitter:card" content={metadata.socialImage.width >= 600 ? 'summary_large_image' : 'summary'}>
   <meta name="twitter:title" content={metadata.title}>
   <meta name="twitter:description" content={metadata.description}>
-  <meta name="twitter:image" content={`${SITE_ORIGIN}/imagenes/og-logo.png`}>
+  <meta name="twitter:image" content={`${SITE_ORIGIN}${metadata.socialImage.path}`}>
+  <meta name="twitter:image:alt" content={metadata.socialImage.alt}>
   {@html `<script type="application/ld+json">${metadata.jsonLd}</script>`}
 {/if}
 </svelte:head>

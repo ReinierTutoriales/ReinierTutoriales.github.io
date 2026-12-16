@@ -18,14 +18,14 @@ test('el HTML prerenderizado contiene el catálogo sin ejecutar JavaScript', asy
   for (const p of catalog.projects.filter(p => p.primary)) {
     assert.ok(html.includes(p.name), p.name);
     assert.ok(html.includes('src="'+p.logo+'"'),p.repo);
-    assert.ok(html.includes('href="https://github.com/ReinierTutoriales/'+p.repo+'/releases/latest"'),p.repo);
     assert.ok(html.includes('href="https://github.com/ReinierTutoriales/'+p.repo+'"'),p.repo);
     await access('build'+p.logo);
     if (p.repo === 'VireoLumaTV-browser') {
-      assert.equal(p.logo, '/brand/vireoluma-wordmark.png');
-      const png = await readFile('build'+p.logo);
-      assert.equal(png.readUInt32BE(16), 1024);
-      assert.equal(png.readUInt32BE(20), 441);
+      assert.equal(p.logo, '/brand/vireoluma-wordmark.webp');
+      const webp = await readFile('build'+p.logo);
+      assert.equal(webp.toString('ascii', 8, 12), 'WEBP');
+      assert.deepEqual([p.logoWidth,p.logoHeight],[1024,441]);
+      assert.ok(webp.length < 100 * 1024);
     }
   }
   assert.ok(html.includes('https://x.com/reilaz0'));
@@ -167,8 +167,12 @@ test('SEO completo y único en las cinco páginas del portfolio', async () => {
     assert.equal((head.match(/rel="canonical"/g)||[]).length,1,url);
     assert.ok(head.includes(`rel="canonical" href="${url}"`),url);
     assert.ok(head.includes(`property="og:url" content="${url}"`),url);
-    assert.ok(head.includes('name="twitter:image" content="https://reiniertutoriales.com/imagenes/og-logo.png"'),url);
-    assert.ok(head.includes('property="og:image" content="https://reiniertutoriales.com/imagenes/og-logo.png"'),url);
+    const image = head.match(/property="og:image" content="([^"]+)"/)?.[1];
+    assert.ok(image?.startsWith('https://reiniertutoriales.com/'),url);
+    assert.ok(head.includes(`name="twitter:image" content="${image}"`),url);
+    await access(resolve('build',new URL(image).pathname.slice(1)));
+    const brand = catalog.projects.find(project => project.primary && page.includes(`src="${project.logo}"`));
+    if (path !== '/') assert.equal(new URL(image).pathname,brand?.logo,url);
     assert.doesNotMatch(head, /reiniertutoriales\.github\.io/i);
     assert.ok(description.length>70,url);
     assert.ok(!titles.has(title),`Título duplicado: ${url}`);titles.add(title);
@@ -178,6 +182,7 @@ test('SEO completo y único en las cinco páginas del portfolio', async () => {
     const graph = JSON.parse(json)['@graph'];
     assert.ok(graph.find(node=>node['@type']==='WebSite'));
     assert.equal(graph.find(node=>node['@type']==='WebPage').url,url);
+    if (path === '/') assert.equal(graph.find(node=>node['@type']==='WebPage').mainEntity['@id'], 'https://reiniertutoriales.com/#author');
     if(path!=='/') {
       const crumbs = graph.find(node=>node['@type']==='BreadcrumbList').itemListElement;
       assert.equal(crumbs.at(-1).item,url);
@@ -240,25 +245,47 @@ test('cada página limita el JavaScript inicial a 112 KiB', async () => {
   }
 });
 
-test('los artículos exponen autor y fechas visibles, y lastmod coincide con su modificación', async () => {
-  const sitemap=await readFile('build/sitemap.xml','utf8');
-  const urls=[...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)];
-  for (const [,entry] of urls) {
-    const url=entry.match(/<loc>([^<]+)<\/loc>/)[1];
-    const path=new URL(url).pathname;
-    const page=await readFile(resolve('build',path.slice(1),'index.html'),'utf8');
-    const graph=JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
-    const article=graph.find(node=>node['@type']==='Article');
-    if(path.startsWith('/guias/') && path!=='/guias/') {
-      assert.ok(article,url);
-      assert.ok(page.includes('Por ReinierTutoriales'),url);
-      assert.ok(page.includes(`datetime="${article.datePublished}"`),url);
-      assert.ok(page.includes(`datetime="${article.dateModified}"`),url);
-      assert.ok(entry.includes(`<lastmod>${article.dateModified}</lastmod>`),url);
-      assert.ok(page.includes('property="og:type" content="article"'),url);
-    } else {
-      assert.ok(!article,url);
-      assert.ok(!entry.includes('<lastmod>'),url);
-    }
+test('las fechas de última modificación del sitemap coinciden con el contenido', async () => {
+  const sitemap = await readFile('build/sitemap.xml', 'utf8');
+  for (const [,entry] of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const url = entry.match(/<loc>([^<]+)<\/loc>/)[1];
+    const path = new URL(url).pathname;
+    const page = await readFile(resolve('build', path.slice(1), 'index.html'), 'utf8');
+    const graph = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+    assert.ok(!graph.some(node => node['@type'] === 'Article'),url);
+    const date = graph.find(node => node['@type'] === 'WebPage')?.dateModified;
+    assert.match(date ?? '', /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(entry.includes(`<lastmod>${date}</lastmod>`),url);
+    if (path !== '/') assert.ok(page.includes(`datetime="${date}"`),url);
+  }
+  for (const slug of ['mapear-usb-desde-windows','descargas-reanudables-w11downloaderpro']) {
+    const page = await readFile(`build/guias/${slug}/index.html`,'utf8');
+    const graph = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+    const article = graph.find(node => node['@type'] === 'Article');
+    assert.ok(article,slug);
+    assert.ok(page.includes('Por ReinierTutoriales'),slug);
+    assert.ok(page.includes(`datetime="${article.datePublished}"`),slug);
+    assert.ok(page.includes(`datetime="${article.dateModified}"`),slug);
+    assert.ok(!sitemap.includes(`/guias/${slug}/`),slug);
+  }
+});
+
+
+test('la portada presenta un proyecto destacado y enlaza las mismas publicaciones que sus fichas', async () => {
+  assert.equal((html.match(/data-featured="true"/g) || []).length, 1);
+  assert.match(html, /<article[^>]+data-featured="true"[^>]*>[\s\S]*?VireoFlux TV/);
+  assert.match(html, /src="\/media\/velocitycopy-transfer\.webp"[^>]*loading="lazy"/);
+  await access('build/media/velocitycopy-transfer.webp');
+  for (const [slug, repo] of [['vireoflux-tv','VireoFlux-TV'], ['velocitycopy','VelocityCopy'],
+    ['vireolumatv','VireoLumaTV-browser'], ['repartocopier','disk-duplicator']]) {
+    const page = await readFile(`build/aplicaciones/${slug}/index.html`, 'utf8');
+    const release = page.match(/<a class="button primary" href="(https:\/\/github\.com\/ReinierTutoriales\/[^/]+\/releases\/tag\/v[^"]+)"/)?.[1];
+    assert.ok(release, slug);
+    assert.ok(release.includes(`/${repo}/releases/tag/`), slug);
+    assert.ok(html.includes(`href="${release}"`), slug);
+    const graph = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+    const app = graph.find(node => node['@type'] === 'SoftwareApplication');
+    assert.equal(app?.softwareVersion, release.split('/').at(-1).slice(1), slug);
+    assert.equal(app?.releaseNotes, release);
   }
 });

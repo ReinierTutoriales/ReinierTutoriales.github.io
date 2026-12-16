@@ -49,3 +49,9 @@ Documentación contrastada: `$app/state` y rendimiento de SvelteKit, README de c
 `+layout.server.ts` produce el SEO de la ruta actual desde `seo.server.ts`; `Seo.svelte` actualiza el head sin cargar el índice completo en el navegador. Los títulos son más concisos y las guías incluyen Article, autor y fechas visibles. Solo sus fechas editoriales registradas se usan como lastmod. En 404 se retira el SEO anterior y se conserva noindex.
 
 El marcado no añade valoraciones ni promete resultados enriquecidos. Auditoría de dependencias y reducción de archivos medida en [PERFORMANCE.md](PERFORMANCE.md).
+
+## Portfolio y lanzamientos
+
+La portada enlaza a las cuatro fichas indexables; la misma revisión editorial aporta la versión y el enlace verificado de cada lanzamiento. El sitemap incluye la fecha de los cambios editoriales de esas cinco páginas. Las fichas usan su propio arte social y `SoftwareApplication` con plataforma y versión, sin ofertas ni valoraciones inventadas. Las rutas históricas continúan con `noindex,follow`.
+
+Después de publicar, comprobar el despliegue canónico y enviar el sitemap en Search Console. Revisar indexación e impresiones por página y consulta antes de atribuirle un cambio de posición al rediseño.

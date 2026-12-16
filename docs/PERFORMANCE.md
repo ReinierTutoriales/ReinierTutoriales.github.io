@@ -75,3 +75,9 @@ La API pública de PageSpeed respondió 429 por cuota diaria agotada en los inte
 ## Auditoría del 10/12/2026
 
 Se retiran los estilos y datos del antiguo bloque destacado y de principios, así como la captura de VelocityCopy ya no utilizada. Las flechas de navegación usan los SVG locales existentes. Se conserva el presupuesto de 112 KiB por ruta y 200 KiB global. El workflow de calidad ejecuta auditoría de versiones npm, pruebas de navegador en tres tamaños y Lighthouse en móvil y escritorio; los informes son artefactos de CI. Los tamaños de TV simulan resolución y navegación por teclado, no certifican un televisor físico. LCP y CLS de laboratorio no equivalen a datos de campo; INP requiere interacciones reales y datos CrUX suficientes. No se introduce analítica de visitantes.
+
+## Imágenes del portfolio y caché
+
+Se conservan las proporciones de los wordmarks oficiales. La copia web de VelocityCopy baja de 191 320 B a 17 922 B y la de VireoLumaTV de 520 289 B a 74 168 B, sin cambiar las dimensiones de este último. La captura real de VelocityCopy procede de `docs/screenshots/transfer-details.png` en `94578ee9e3e765ee4b8a6dd9444913766660ee07` y se sirve como WebP local de 25 016 B con carga diferida. Estas cifras son tamaños de archivo, no métricas de campo.
+
+El service worker no intercepta URLs con parámetros: no escribe variantes de seguimiento ni sus respuestas en Cache Storage. Offline se conserva el comportamiento de las rutas limpias.

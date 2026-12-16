@@ -39,7 +39,7 @@ npm test
 - `src/lib/components/`: cabecera, pie, catálogo y tarjeta de proyecto.
 - `src/lib/data/projects.json`: catálogo editorial contrastado con los repositorios públicos.
 - `src/app.css`: diseño adaptable con fuentes del sistema.
-- `static/`: logotipos locales, robots y recursos PWA.
+- `static/`: marcas y capturas locales, robots y recursos PWA.
 - `scripts/`: comprobaciones de salida y preparación de 404.
 
 ## Publicación
@@ -98,6 +98,6 @@ El SEO se prepara durante el build desde `+layout.server.ts`: solo los metadatos
 
 Mediciones antes/después, auditoría de dependencias, compatibilidad de TypeScript y límites de validación: [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
-Los cuatro productos principales presentan sus logotipos originales almacenados localmente y enlaces directos a GitHub Releases, código y ficha. Las marcas proceden de `VireoFlux-TV/assets/brand/vireoflux-readme.webp`, `VireoLumaTV-browser/assets/brand/approved-source.png`, `VelocityCopy/Logo/VelocityCopy.png` y `disk-duplicator/dotnet/RepartoCopier.WinUI/Assets/AppLogo.png`; no se solicitan imágenes a GitHub desde el navegador. Ambos logotipos de TV se copian íntegramente y se muestran con su proporción original, sin recortes ni deformaciones.
+VireoFlux TV abre el portfolio como proyecto destacado. Las cuatro fichas y la portada muestran las publicaciones comprobadas en el registro editorial, con enlaces al código y a GitHub Releases. Las marcas proceden de `VireoFlux-TV/assets/brand/vireoflux-readme.webp`, `VireoLumaTV-browser/assets/brand/approved-source.png`, `VelocityCopy/Logo/VelocityCopy.png` y `disk-duplicator/dotnet/RepartoCopier.WinUI/Assets/AppLogo.png`; no se solicitan imágenes a GitHub desde el navegador. Los wordmarks de TV conservan su proporción completa, sin recortes ni deformaciones. VelocityCopy incluye una captura real de su repositorio con carga diferida.
 
 La portada es un portfolio personal de desarrollo: identidad del autor, áreas técnicas y cuatro proyectos seleccionados. Las guías, sistemas y herramientas se conservan únicamente como archivo histórico no indexado. Cada proyecto enlaza a su ficha, repositorio y publicaciones.

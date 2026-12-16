@@ -1,5 +1,5 @@
 import type { ProjectRepo } from './project-paths.js';
-export type Editorial = { task: string; status: string; requirements: string[]; start: string[]; reviewedAt: string; sources: {label:string;url:string}[]; release: {url:string;tag:string;prerelease:boolean} | null };
+export type Editorial = { task: string; status: string; requirements: string[]; start: string[]; reviewedAt: string; releaseNote?: string; sources: {label:string;url:string}[]; release: {url:string;tag:string;prerelease:boolean} | null };
 export const projectEditorial: Record<ProjectRepo, Editorial> = {
   "VelocityCopy": {
     "task": "Copiar o mover archivos y gestionar la cola.",
@@ -12,16 +12,17 @@ export const projectEditorial: Record<ProjectRepo, Editorial> = {
       "Descarga el instalador x64 o ARM64 de las publicaciones oficiales.",
       "Comprueba SHA-256 y la procedencia del instalador; el README indica que se distribuye sin firma digital."
     ],
-    "reviewedAt": "2026-12-10",
+    "reviewedAt": "2026-12-15",
+    "releaseNote": "Conserva las transferencias pendientes cuando se cierra la sesión y mejora la compatibilidad con el alto contraste.",
     "sources": [
       {
         "label": "README revisado",
-        "url": "https://github.com/ReinierTutoriales/VelocityCopy/blob/bd729dfb8e5639aef033d09c68f3d629940dbd2d/README.md"
+        "url": "https://github.com/ReinierTutoriales/VelocityCopy/blob/94578ee9e3e765ee4b8a6dd9444913766660ee07/README.md"
       }
     ],
     "release": {
-      "url": "https://github.com/ReinierTutoriales/VelocityCopy/releases/tag/v1.5.3",
-      "tag": "v1.5.3",
+      "url": "https://github.com/ReinierTutoriales/VelocityCopy/releases/tag/v1.5.4",
+      "tag": "v1.5.4",
       "prerelease": false
     }
   },
@@ -37,16 +38,17 @@ export const projectEditorial: Record<ProjectRepo, Editorial> = {
       "Selecciona el origen y los destinos. Revisa las rutas antes de comenzar.",
       "Decide si necesitas «Verificar contenido al terminar». La comprobación relee los archivos escritos y añade tiempo a la tarea."
     ],
-    "reviewedAt": "2026-12-10",
+    "reviewedAt": "2026-12-15",
+    "releaseNote": "Cada destino que termina libera su búfer sin esperar al resto; los lectores NVMe pueden compartir lecturas coincidentes.",
     "sources": [
       {
         "label": "README revisado",
-        "url": "https://github.com/ReinierTutoriales/disk-duplicator/blob/e0861b571f066533ded6b6e5da85301412941f9e/README.md"
+        "url": "https://github.com/ReinierTutoriales/disk-duplicator/blob/4d1f9d103f03d30066e8d827d56d0b91840aa694/README.md"
       }
     ],
     "release": {
-      "url": "https://github.com/ReinierTutoriales/disk-duplicator/releases/tag/v2.3.0",
-      "tag": "v2.3.0",
+      "url": "https://github.com/ReinierTutoriales/disk-duplicator/releases/tag/v2.4.0",
+      "tag": "v2.4.0",
       "prerelease": false
     }
   },
@@ -76,22 +78,24 @@ export const projectEditorial: Record<ProjectRepo, Editorial> = {
     "status": "Con APK publicado",
     "requirements": [
       "Android TV, Google TV o TV box con Android 7.0 o posterior.",
+      "El modo incógnito requiere Android 9 o posterior.",
       "Selecciona arm64-v8a, armeabi-v7a o x86_64 según el dispositivo."
     ],
     "start": [
       "Consulta las notas y descarga el APK compatible.",
       "Instala y abre el navegador con el mando."
     ],
-    "reviewedAt": "2026-12-10",
+    "reviewedAt": "2026-12-15",
+    "releaseNote": "El banner del lanzador usa un fondo negro completo. Los iconos internos y el logo de Acerca de mantienen la transparencia.",
     "sources": [
       {
         "label": "README revisado",
-        "url": "https://github.com/ReinierTutoriales/VireoLumaTV-browser/blob/bdfa1203249f4cf3e74f35318bca4c7537597759/README.md"
+        "url": "https://github.com/ReinierTutoriales/VireoLumaTV-browser/blob/d5bcc70ad38746e6b97732cbe0a08db29ab79e61/README.md"
       }
     ],
     "release": {
-      "url": "https://github.com/ReinierTutoriales/VireoLumaTV-browser/releases/tag/v3.1.4",
-      "tag": "v3.1.4",
+      "url": "https://github.com/ReinierTutoriales/VireoLumaTV-browser/releases/tag/v3.1.7",
+      "tag": "v3.1.7",
       "prerelease": false
     }
   },
@@ -153,16 +157,17 @@ export const projectEditorial: Record<ProjectRepo, Editorial> = {
       "Consulta la publicación y sus requisitos.",
       "Comprueba el SHA-256 y las instrucciones antes de instalar."
     ],
-    "reviewedAt": "2026-12-10",
+    "reviewedAt": "2026-12-15",
+    "releaseNote": "La publicación ofrece un APK ARM de 32 bits, checksum SHA-256 y huella del certificado para comprobar la descarga.",
     "sources": [
       {
         "label": "README revisado",
-        "url": "https://github.com/ReinierTutoriales/VireoFlux-TV/blob/7374c6dec9a0c40f6644de04ce5f2134dfad56ee/README.md"
+        "url": "https://github.com/ReinierTutoriales/VireoFlux-TV/blob/dfc713ccb4489cf87ec3bf3a71cb47f58f98d7d6/README.md"
       }
     ],
     "release": {
-      "url": "https://github.com/ReinierTutoriales/VireoFlux-TV/releases/tag/v0.1.3",
-      "tag": "v0.1.3",
+      "url": "https://github.com/ReinierTutoriales/VireoFlux-TV/releases/tag/v0.1.12",
+      "tag": "v0.1.12",
       "prerelease": false
     }
   }

@@ -747,46 +747,57 @@
   .project-summary,.library-lead { font-size:1.25rem; }
 }
 
-/* Product-first portfolio: local brand marks and independent links. */
-.portfolio-intro { padding-block:36px 30px; }
-.portfolio-intro h1 { font-size:clamp(2rem,4.5vw,3.75rem); letter-spacing:-.045em; margin-block:8px 12px; max-width:850px; }
-.portfolio-intro p:not(.eyebrow) { max-width:680px; font-size:1.0625rem; color:var(--muted); }
+/* Portfolio and product identity */
+.portfolio-intro { padding-block:clamp(32px,6vw,76px) clamp(26px,4vw,52px); }
+.portfolio-intro h1 { font-size:clamp(2rem,5.6vw,4.8rem); letter-spacing:-.05em; margin-block:8px 14px; overflow-wrap:anywhere; }
+.portfolio-intro p:not(.eyebrow) { max-width:62ch; margin-block:10px; color:var(--muted); }
+.portfolio-intro p.portfolio-lead { color:var(--ink); font-size:clamp(1.2rem,2.6vw,1.6rem); font-weight:600; }
+.developer-links { display:flex; align-items:center; flex-wrap:wrap; gap:8px 20px; margin-top:20px; }
+.developer-links .text-link { min-height:44px; margin:0; }
 
-.portfolio-products { padding-block:36px 48px; }
-.portfolio-products .section-heading { align-items:center; gap:16px; }
+.portfolio-products { padding-block:clamp(26px,4vw,46px) 54px; border-top:1px solid var(--line); }
+.portfolio-products .project-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.portfolio-products .project[data-featured] {
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+}
+.portfolio-products .project[data-featured] .project-body { grid-area:1/1; padding:clamp(24px,4vw,48px); }
+.portfolio-products .project[data-featured] h3 { font-size:clamp(1.8rem,4vw,3rem); letter-spacing:-.035em; }
+.featured-art { grid-area:1/2; display:grid; place-items:center; min-width:0; padding:clamp(24px,4vw,54px); background:#080e14; border-inline-start:1px solid #243444; }
+.featured-art img { width:100%; max-width:560px; height:auto; object-fit:contain; }
+.project-meta { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; }
+.release-tag { color:var(--ink); padding:3px 9px; border:1px solid var(--line); border-radius:var(--r-pill); font-variant-numeric:tabular-nums; }
 .product-brand { display:flex; align-items:center; gap:16px; margin-bottom:16px; min-width:0; }
 .product-brand img { width:64px; height:64px; object-fit:contain; border-radius:12px; flex:none; }
-.product-brand h3 { margin:0; }
-.product-actions { margin-top:auto; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding-top:16px; border-top:1px solid var(--hairline); }
+.product-brand h3,.project-hero .product-brand h1 { margin:0; }
+.product-brand a:hover { color:var(--accent); }
+.product-brand.wordmark { flex-direction:column; align-items:flex-start; }
+.product-brand.wordmark img { width:min(100%,360px); height:auto; object-fit:contain; border-radius:0; }
+.project-preview { margin:4px 0 12px; }
+.project-preview img { display:block; max-width:100%; width:100%; height:auto; border-radius:var(--r-sm); }
+.project-preview figcaption { color:var(--muted); font-size:.86rem; margin-top:6px; }
+.product-actions { margin-top:auto; display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px; padding-top:16px; border-top:1px solid var(--hairline); }
 .product-actions .button { min-height:44px; padding-inline:16px; font-size:.875rem; }
 .product-actions .text-link { margin:0; min-height:44px; font-size:.875rem; }
 .project-hero .product-brand { margin-top:24px; }
 .project-hero .product-brand img { width:80px; height:80px; }
-.project-hero .product-brand h1 { margin:0; }
-@media(max-width:720px) { .portfolio-intro { padding-block:24px; } .portfolio-products { padding-block:24px 36px; } .product-brand img { width:56px; height:56px; } .project-hero .product-brand img { width:56px; height:56px; } }
-
-/* Developer portfolio — a single restrained visual hierarchy. */
-.portfolio-intro { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,280px); align-items:end; gap:40px; padding-block:56px 44px; }
-.portfolio-intro h1 { overflow-wrap:anywhere; }
-.developer-links { display:flex; align-items:center; flex-wrap:wrap; gap:8px 24px; margin-top:12px; }
-.developer-links .text-link { min-height:44px; margin:0; }
-.developer-stack { border-inline-start:1px solid var(--line); padding-inline-start:24px; }
-.developer-stack .stack { margin:12px 0 0; }
-.portfolio-products { border-top:1px solid var(--line); }
-.portfolio-products .project-grid { gap:16px; }
-.product-actions { gap:8px 24px; }
-.product-brand a:hover { color:var(--accent); }
-
-
-
-@media(max-width:720px) { .portfolio-intro { grid-template-columns:1fr; gap:20px; padding-block:32px; } .developer-stack { padding-inline-start:0; border:0; } }
+.project-hero .product-brand.wordmark img { width:min(100%,480px); height:auto; }
 
 .portfolio-footer { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; padding-block:16px 24px; gap:12px; color:var(--muted); }
 .portfolio-footer .text-link { margin:0; min-height:44px; }
-.portfolio-intro { grid-template-columns:1fr; gap:8px; }
-.developer-stack { border:0; padding:0; }
-@media(max-width:480px) { .header-inner { flex-wrap:wrap; padding-block:8px; } .brand { font-size:.9375rem; } }
 
-.product-brand.wordmark { flex-direction:column; align-items:flex-start; }
-.product-brand.wordmark img { width:min(100%,360px); height:auto; aspect-ratio:auto; object-fit:contain; border-radius:0; }
-.project-hero .product-brand.wordmark img { width:min(100%,480px); height:auto; }
+@media(max-width:1050px) {
+  .portfolio-products .project-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:720px) {
+  .portfolio-products .project-grid,.portfolio-products .project[data-featured] { grid-template-columns:minmax(0,1fr); }
+  .portfolio-products .project[data-featured] .project-body { grid-area:2/1; }
+  .featured-art { grid-area:1/1; border-inline-start:0; border-block-end:1px solid #243444; }
+  .featured-art img { max-width:360px; }
+  .product-brand:not(.wordmark) img,.project-hero .product-brand:not(.wordmark) img { width:56px; height:56px; }
+}
+@media(max-width:480px) {
+  .header-inner { flex-wrap:wrap; padding-block:8px; }
+  .brand { font-size:.9375rem; }
+}
