@@ -784,6 +784,20 @@
 .project-hero .product-brand img { width:80px; height:80px; }
 .project-hero .product-brand.wordmark img { width:min(100%,480px); height:auto; }
 
+.portfolio-about {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(20px,4vw,56px);
+  align-items:start;
+  border-top:1px solid var(--line);
+  padding-block:clamp(28px,4vw,52px);
+}
+.portfolio-about h2 { font-size:clamp(1.5rem,3vw,2.2rem); margin:0 0 12px; }
+.portfolio-about p:not(.eyebrow) { color:var(--muted); max-width:56ch; margin:0; }
+.support-card { padding:clamp(20px,3vw,32px); background:var(--card); border:1px solid var(--line); border-radius:var(--r-lg); scroll-margin-top:calc(var(--header-h) + 12px); }
+.support-card .button { margin-top:20px; }
+@media(max-width:720px) { .portfolio-about { grid-template-columns:1fr; } }
+
 .portfolio-footer { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; padding-block:16px 24px; gap:12px; color:var(--muted); }
 .portfolio-footer .text-link { margin:0; min-height:44px; }
 
