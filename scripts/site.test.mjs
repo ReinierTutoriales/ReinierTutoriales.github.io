@@ -108,7 +108,7 @@ test('el tema arranca antes del contenido y tolera almacenamiento bloqueado', as
   const listeners = new Map();
   const root = {dataset:{}};
   const context = {
-    document:{documentElement:root,querySelector:()=>null},
+    document:{documentElement:root,querySelector:()=>null,querySelectorAll:()=>[]},
     window:{
       matchMedia:()=>({matches:true,addEventListener(){}}),
       localStorage:{getItem(){throw new Error('Storage denied');},setItem(){throw new Error('Storage denied');}},

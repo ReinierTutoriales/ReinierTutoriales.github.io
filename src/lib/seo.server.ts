@@ -2,6 +2,7 @@ import { systems } from './sections.js';
 import { projectDetails } from './project-details.server.js';
 import { projectEditorial } from './project-editorial.server.js';
 import { projects } from './catalog.js';
+import { repositoryUrl } from './project-links.js';
 import type { ProjectRepo } from './project-paths.js';
 import { guides, guidePath } from './guide-catalog.js';
 import { SITE_ORIGIN, SITE_NAME } from './site.js';
@@ -47,7 +48,8 @@ export function structuredData(path: string) {
       ...(path === '/' ? {mainEntity:{'@id':authorId}} : project ? {mainEntity:{'@id':page.canonical+'#software'}} : {})}
   ];
   if (project) {
-    graph.push({'@type':'SoftwareApplication','@id':page.canonical+'#software',name:project.name,url:page.canonical,description:page.description,
+    graph.push({'@type':'SoftwareApplication','@id':page.canonical+'#software',name:project.name,url:page.canonical,description:page.description,inLanguage:'es',
+      author:{'@id':authorId},isAccessibleForFree:true,codeRepository:repositoryUrl(project.repo),
       operatingSystem:project.platform,applicationCategory:project.category === 'android' ? 'EntertainmentApplication' : 'UtilitiesApplication',
       ...(release && {softwareVersion:release.tag.replace(/^v/, ''), releaseNotes:release.url})});
   }

@@ -1,7 +1,7 @@
 {
   "name": "ReinierTutoriales",
   "short_name": "ReinierTutoriales",
-  "description": "Aplicaciones para Windows y Android TV, herramientas de sistema y documentación de macOS.",
+  "description": "Portfolio de ReinierTutoriales: aplicaciones de código abierto para Android TV y Windows.",
   "lang": "es",
   "start_url": "/",
   "scope": "/",
