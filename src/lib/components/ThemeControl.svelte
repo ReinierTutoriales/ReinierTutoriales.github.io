@@ -12,8 +12,12 @@
     const sync = () => { preference = document.documentElement.dataset.theme ?? 'light'; };
     sync();
     ready = true;
+    window.addEventListener('rt-theme-sync', sync);
     window.addEventListener('storage', sync);
-    return () => window.removeEventListener('storage', sync);
+    return () => {
+      window.removeEventListener('rt-theme-sync', sync);
+      window.removeEventListener('storage', sync);
+    };
   });
 
   function moveSelection(event: KeyboardEvent, index: number) {

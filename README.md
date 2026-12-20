@@ -64,7 +64,7 @@ La portada y la ruta histórica de aplicaciones muestran los cuatro proyectos si
 
 No hay fuentes remotas, analítica, servidor de aplicación ni llamadas a GitHub desde el navegador. El framework genera activos con hash para caché y CSP con hashes para su arranque. No se habilitan funcionalidades experimentales ni una SPA vacía como fallback.
 
-Un `manifest.webmanifest` y un service worker ligero (`static/sw.js`) permiten la instalación como aplicación y mejoran la carga recurrente en producción. El SW usa *network-first* para navegaciones (no sirve HTML obsoleto) y *cache-first* solo para activos con hash inmutables; no hay shell SPA ni caché ofuscada. Se registra únicamente en producción, desde `Pwa.svelte`, y degrada sin interrumpir si el contexto no admite SW.
+Un `manifest.webmanifest` y un service worker ligero (`static/sw.js`) permiten la instalación como aplicación y mejoran la carga recurrente en producción. El SW usa *network-first* para navegaciones (no sirve HTML obsoleto) y activos mutables propios (`theme.js`, favicon, manifiesto y prefijos `/_app/`, `/imagenes/`, `/icons/`, `/brand/`, `/media/`), y *cache-first* solo para `/_app/immutable/`; no hay shell SPA ni caché ofuscada. Se registra únicamente en producción, desde `Pwa.svelte`, y degrada sin interrumpir si el contexto no admite SW.
 
 GitHub enlaza al código y X (`@reilaz0`) es el único perfil social mostrado.
 

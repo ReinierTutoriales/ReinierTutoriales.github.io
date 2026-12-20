@@ -74,7 +74,7 @@ La API pública de PageSpeed respondió 429 por cuota diaria agotada en los inte
 
 ## Auditoría del 10/12/2026
 
-Se retiran los estilos y datos del antiguo bloque destacado y de principios, así como la captura de VelocityCopy ya no utilizada. Las flechas de navegación usan los SVG locales existentes. Se conserva el presupuesto de 112 KiB por ruta y 200 KiB global. El workflow de calidad ejecuta auditoría de versiones npm, pruebas de navegador en tres tamaños y Lighthouse en móvil y escritorio; los informes son artefactos de CI. Los tamaños de TV simulan resolución y navegación por teclado, no certifican un televisor físico. LCP y CLS de laboratorio no equivalen a datos de campo; INP requiere interacciones reales y datos CrUX suficientes. No se introduce analítica de visitantes.
+Se retiran los estilos y datos del antiguo bloque destacado y de principios, así como la captura de VelocityCopy ya no utilizada. Las flechas de navegación usan los SVG locales existentes. Se conserva el presupuesto de 112 KiB por ruta y 200 KiB global. El workflow de calidad ejecuta auditoría de versiones npm, pruebas de navegador en tres tamaños y Lighthouse en móvil y escritorio; los resúmenes JSON se imprimen en el registro de CI (sin subida de artefactos descargables). Los tamaños de TV simulan resolución y navegación por teclado, no certifican un televisor físico. LCP y CLS de laboratorio no equivalen a datos de campo; INP requiere interacciones reales y datos CrUX suficientes. No se introduce analítica de visitantes.
 
 ## Imágenes del portfolio y caché
 

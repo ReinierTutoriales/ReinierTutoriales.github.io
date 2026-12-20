@@ -22,9 +22,8 @@ try {
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth+1);
         assert.equal(overflow,false,name+' '+colorScheme+' '+route);
         assert.equal(await page.locator('h1').count(),1,route);
-        if (routes.includes(route)) {
-          await page.screenshot({path:'/tmp/portfolio-screenshots/'+name+'-'+colorScheme+'-'+(route.replaceAll('/','-')||'home')+'.png',fullPage:true});
-        }
+        const slug = route === '/' ? 'home' : route.replace(/^\/|\/$/g, '').replaceAll('/', '-');
+        await page.screenshot({path:`/tmp/portfolio-screenshots/${name}-${colorScheme}-${slug}.png`,fullPage:true});
       }
       await page.goto(base+'/',{waitUntil:'networkidle'});
       for (let i=0;i<6;i++) await page.keyboard.press('Tab');
