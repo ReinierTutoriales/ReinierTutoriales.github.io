@@ -10,12 +10,20 @@
 
   onMount(() => {
     const sync = () => { preference = document.documentElement.dataset.theme ?? 'light'; };
+    // rt-theme-sync viaja con el valor elegido en detail: el DOM aun puede estar
+    // sin actualizar porque apply() corre dentro de una View Transición diferida,
+    // y releer dataset.theme aquí fijaría el tema anterior (radios desincronizados).
+    const syncFromEvent = (event: Event) => {
+      const value = (event as CustomEvent).detail;
+      if (value === 'light' || value === 'dark') preference = value;
+      else sync();
+    };
     sync();
     ready = true;
-    window.addEventListener('rt-theme-sync', sync);
+    window.addEventListener('rt-theme-sync', syncFromEvent);
     window.addEventListener('storage', sync);
     return () => {
-      window.removeEventListener('rt-theme-sync', sync);
+      window.removeEventListener('rt-theme-sync', syncFromEvent);
       window.removeEventListener('storage', sync);
     };
   });
