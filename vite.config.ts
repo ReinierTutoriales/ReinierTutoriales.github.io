@@ -12,7 +12,8 @@ export default defineConfig({
       directives: {
         'default-src': ['self'],
         'script-src': ['self'],
-        'style-src': ['self'],
+        // svelte-announcer (SvelteKit root) usa un atributo style inline; la CSP lo requiere por hash
+        'style-src': ['self', 'unsafe-hashes', 'sha256-S8qMpvofolR8Mpjy4kQvEm7m1q8clzU4dfDH0AmvZjo='],
         'img-src': ['self'],
         'font-src': ['self'],
         'connect-src': ['self'],

@@ -29,6 +29,9 @@
     "vite": "8.4.1",
     "vitest": "5.0.5"
   },
+  "overrides": {
+    "parse5": "8.1.1"
+  },
   "imports": {
     "#lib/*": "./src/lib/*"
   }
